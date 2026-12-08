@@ -12,6 +12,8 @@ models/**/*.pt
 models/**/*.onnx
 *.pt
 *.onnx
+models/**/best.json
+*.zip
 results/*
 !results/.gitkeep
 !results/data_audit/
