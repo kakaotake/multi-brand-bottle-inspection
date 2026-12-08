@@ -174,6 +174,8 @@ Training history thật nằm ở `results/training/.../results.csv`. Notebook v
 
 ## Chạy trên Kaggle
 
+Trên Kaggle, launcher dùng `requirements-kaggle.txt` và constraints để giữ bộ PyTorch/torchvision GPU cùng kernel/Jupyter của phiên hiện tại. Không chạy `pip install -r requirements.txt` trên hosted notebook chỉ để huấn luyện: file đầy đủ đó dành cho môi trường ứng dụng riêng và có thể thay các gói nền của Kaggle. Phiên bản backend thực tế vẫn được ghi vào metadata thí nghiệm; khi triển khai, đối chiếu metadata nếu cần tái tạo môi trường.
+
 **Cách tải một lần:** dùng `bottle-inspection-kaggle-bundle.zip`, bao gồm cả mã nguồn và dữ liệu gốc. Tải lên một Kaggle Dataset rồi làm theo [KAGGLE_QUICKSTART.md](KAGGLE_QUICKSTART.md): tạo Notebook mới, Add Input và chạy một cell. Có thể tạo lại ZIP bằng `python -m scripts.package_kaggle`. ZIP có ảnh gốc được lưu ngoài repository, không push dữ liệu lên GitHub.
 
 1. Upload repository/ZIP như một Kaggle Dataset riêng; upload `data/` gốc như Dataset riêng. Bật Internet và GPU. Không dùng ảnh giả hoặc dataset thay thế.

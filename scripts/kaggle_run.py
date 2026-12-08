@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from importlib.metadata import PackageNotFoundError,version
 import json
 import os
 import shutil
@@ -9,6 +10,40 @@ import stat
 import subprocess
 import sys
 from pathlib import Path
+from urllib.request import urlopen
+
+PROTECTED_PACKAGES=("torch","torchvision","ipykernel","jupyter-client","jupyter-server","notebook","nbclient")
+
+
+def protected_versions():
+    installed={}
+    for name in PROTECTED_PACKAGES:
+        try: installed[name]=version(name)
+        except PackageNotFoundError: pass
+    return installed
+
+
+def install_training_requirements(source,working):
+    requirements=Path(source)/"requirements-kaggle.txt"
+    if not requirements.is_file():
+        raise FileNotFoundError("Missing requirements-kaggle.txt; update the project source before running this launcher")
+    try:
+        with urlopen("https://pypi.org/simple/ultralytics/",timeout=15) as response:
+            if response.status!=200: raise OSError(f"HTTP {response.status}")
+    except OSError as exc:
+        raise RuntimeError("Cannot reach PyPI from this notebook session. Check Internet/DNS before installing; this does not mean Ultralytics is unavailable. Use --skip-install only if dependencies are already installed.") from exc
+    before=protected_versions()
+    cache=Path(working)/".cache"
+    cache.mkdir(parents=True,exist_ok=True)
+    constraints=cache/"kaggle-protected-packages.txt"
+    constraints.write_text("\n".join(f"{name}=={value}" for name,value in before.items())+"\n",encoding="utf-8")
+    print("Installing training dependencies; preserving hosted PyTorch/torchvision and notebook kernel:",before,flush=True)
+    subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check",
+                    "--upgrade-strategy","only-if-needed","--constraint",str(constraints),
+                    "-r",str(requirements)],check=True)
+    after=protected_versions()
+    changed=[name for name,value in before.items() if after.get(name)!=value]
+    if changed: raise RuntimeError(f"Hosted packages changed unexpectedly: {changed}")
 
 
 def source_locations(source):
@@ -44,7 +79,7 @@ def run(args):
     (working/".cache").mkdir(exist_ok=True)
     sys.path.insert(0,str(working))
     if not args.skip_install:
-        subprocess.run([sys.executable,"-m","pip","install","-r",str(working/"requirements.txt")],check=True)
+        install_training_requirements(source,working)
     gpu=subprocess.run([sys.executable,"-c","import torch; print('PyTorch:',torch.__version__,'CUDA:',torch.cuda.is_available()); raise SystemExit(0 if torch.cuda.is_available() else 2)"],cwd=working)
     if args.require_gpu and gpu.returncode:
         raise RuntimeError("GPU is not available. Enable a GPU accelerator in Kaggle before training.")
@@ -61,6 +96,7 @@ def run(args):
     from src.data_audit import load_manifest,read_duplicate_candidates
     from src.data_split import grouped_resplit
     from src.data_preparation import prepare_datasets,validate_existing_prepared
+    print("Preparing data: verifying source files and generating the grouped 80/10/10 split...",flush=True)
     audit,split,prepared=working/"results/data_audit",working/"results/resplit",working/"datasets/prepared_v1"
     if not (audit/"manifest.csv").is_file():
         from src.data_audit import audit_dataset
@@ -69,6 +105,7 @@ def run(args):
     if prepared.exists() and any(prepared.iterdir()):
         report=validate_existing_prepared(prepared,split,working/"configs/annotation_coverage.yaml")
     else:
+        print("Creating derived classification/detection images. Original input files remain unchanged.",flush=True)
         report=prepare_datasets(data,split,prepared,working/"configs/annotation_coverage.yaml")
     print(json.dumps(report,ensure_ascii=True,indent=2),flush=True)
     if args.task=="prepare": return
@@ -79,6 +116,7 @@ def run(args):
     config_path.write_text(yaml.safe_dump(config,sort_keys=False),encoding="utf-8")
     tasks=("brand","defect") if args.task=="both" else (args.task,)
     for task in tasks:
+        print(f"Starting real {task} training for {args.epochs} epochs...",flush=True)
         command=[sys.executable,"-m","scripts.train",task,"--epochs",str(args.epochs)]
         if args.allow_partial_labels and task=="defect": command.append("--allow-partial-labels")
         # Each process exits after one model, releasing GPU memory before the next model.

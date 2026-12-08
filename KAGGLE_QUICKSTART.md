@@ -34,6 +34,10 @@ Dữ liệu hiện chưa có bằng chứng annotation đầy đủ, nên chạy
 
 Mã nguồn và kết quả ghi tại `/kaggle/working/multi-brand-bottle-inspection`. Ảnh gốc giữ read-only trong `/kaggle/input`.
 
+Launcher hiện dùng `requirements-kaggle.txt`, chỉ cài thư viện huấn luyện/tiền xử lý. Các phiên bản PyTorch, torchvision và kernel/Jupyter đang có được giữ bằng constraints; không cài Streamlit/WebRTC hoặc thay kernel để train. `requirements.txt` đầy đủ dành cho môi trường ứng dụng riêng.
+
+Nếu thấy `Successfully installed ...` và `CUDA: True`, bước cài đặt/GPU đã qua; chưa có dòng epoch thì chưa thể kết luận model đã train. Các dòng `ERROR: pip's dependency resolver ... conflicts` cần đọc cùng mã thoát/traceback và tiến độ sau đó. Không khởi động lại một cell đang huấn luyện chỉ vì log pip cũ có màu đỏ.
+
 Sau khi huấn luyện, tải `/kaggle/working/bottle-trained-models.zip`. File này chứa `models/brand_model/best.pt`, `models/defect_model/best.pt` của các task đã chạy và training history thật. Thực hiện notebook 05 để đánh giá/hiệu chỉnh; notebook 06 cho các thí nghiệm bổ sung. Không bật PASS trước khi hoàn thành rà soát annotation, ảnh gần trùng và hiệu chỉnh validation.
 
 Lần sau không cần upload lại Dataset: chỉ Add Input Dataset cũ vào Notebook mới. Không phải lần nào cũng tải lại 670 MB từ máy.

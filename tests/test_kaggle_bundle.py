@@ -1,6 +1,8 @@
 from pathlib import Path
 from zipfile import ZipFile
 import json
+from contextlib import nullcontext
+from types import SimpleNamespace
 import pytest
 from scripts.package_project import project_files
 from scripts.kaggle_run import copy_project,source_locations
@@ -59,3 +61,41 @@ def test_writable_copy_preserves_existing_model_artifacts(tmp_path):
     copy_project(source,output)
     assert artifact.read_text()=="existing result"
     with pytest.raises(ValueError): copy_project(source,source/"derived")
+
+
+def test_kaggle_install_preserves_gpu_and_kernel(tmp_path,monkeypatch):
+    import scripts.kaggle_run as launcher
+    source=tmp_path/"source"
+    source.mkdir()
+    (source/"requirements-kaggle.txt").write_text("ultralytics==8.3.253\ntorch>=2.2,<3\n")
+    installed={"torch":"2.11.0+cu130","torchvision":"0.26.0+cu130","ipykernel":"6.17.1","jupyter-client":"7.4.9"}
+    monkeypatch.setattr(launcher,"protected_versions",lambda:dict(installed))
+    monkeypatch.setattr(launcher,"urlopen",lambda *args,**kwargs:nullcontext(SimpleNamespace(status=200)))
+    commands=[]
+    monkeypatch.setattr(launcher.subprocess,"run",lambda command,**kwargs:commands.append(command))
+    launcher.install_training_requirements(source,tmp_path/"working")
+    assert len(commands)==1
+    command=commands[0]
+    assert "--constraint" in command and "--upgrade-strategy" in command
+    assert command[-1]==str(source/"requirements-kaggle.txt")
+    constraints=Path(command[command.index("--constraint")+1]).read_text()
+    assert "torch==2.11.0+cu130" in constraints
+    assert "ipykernel==6.17.1" in constraints
+    assert not any(token.endswith("requirements.txt") for token in command)
+
+
+def test_dns_failure_stops_before_pip(tmp_path,monkeypatch):
+    import scripts.kaggle_run as launcher
+    (tmp_path/"requirements-kaggle.txt").write_text("ultralytics==8.3.253\n")
+    def offline(*args,**kwargs): raise OSError("Temporary failure in name resolution")
+    monkeypatch.setattr(launcher,"urlopen",offline)
+    monkeypatch.setattr(launcher.subprocess,"run",lambda *args,**kwargs:pytest.fail("pip should not retry a known DNS failure"))
+    with pytest.raises(RuntimeError,match="Internet/DNS"):
+        launcher.install_training_requirements(tmp_path,tmp_path/"working")
+
+
+def test_kaggle_training_requirements_do_not_install_notebook_or_ui():
+    root=Path(__file__).resolve().parents[1]
+    lines=(root/"requirements-kaggle.txt").read_text().splitlines()
+    assert not any(line.startswith(("ipykernel","jupyter","nbclient","streamlit","av")) for line in lines)
+    assert "torch>=2.2,<3" in lines

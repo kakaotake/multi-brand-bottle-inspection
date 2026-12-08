@@ -1,0 +1,13 @@
+# Training/data preparation only. Preserve the hosted notebook's GPU and kernel.
+ultralytics==8.3.253
+torch>=2.2,<3
+torchvision>=0.17,<1
+opencv-python>=4.9
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.10,<2
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+Pillow>=10.4
+PyYAML>=6,<7
+ImageHash>=4.3,<5
