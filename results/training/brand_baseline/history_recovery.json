@@ -1,0 +1,12 @@
+{
+  "source_checkpoint": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\models\\brand_model\\best.pt",
+  "weights_sha256": "4162603aa749e31f77304b74d933d0df0ed1e1d2b52958ec279ed295c2bc23d2",
+  "source_field": "train_results",
+  "task": "brand",
+  "epochs_recorded": 13,
+  "first_epoch": 1,
+  "last_epoch": 13,
+  "checkpoint_epoch_field": -1,
+  "csv_sha256": "325ad77cf6dc6f60c048beb394f3b95514ff51022051c3cdbd005ded176f59a6",
+  "note": "Real stored per-epoch values exported from checkpoint; checkpoint unchanged. CSV serialization may differ from the original training CSV."
+}

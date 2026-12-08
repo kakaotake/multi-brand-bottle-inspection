@@ -26,6 +26,19 @@ results/*
 !results/verification.json
 !results/test_report.xml
 !results/evaluation/
+!results/training/
+results/training/*
+!results/training/brand_baseline/
+!results/training/defect_baseline/
+results/training/*/*
+!results/training/*/results.csv
+!results/training/*/experiment.json
+!results/training/*/history_recovery.json
+!results/training_visualization/
+results/training_visualization/*
+!results/training_visualization/README.md
+!results/training_visualization/20261208_161110_890749/
+!results/training_visualization/20261208_230647_583807/
 # Evaluation reports are shared; copied source datasets and caches stay local.
 results/evaluation/**/dataset*/
 results/evaluation/**/*.cache

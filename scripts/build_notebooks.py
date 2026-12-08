@@ -1,4 +1,4 @@
-"""Rebuild the six real, editable notebooks from version-controlled cell sources."""
+"""Rebuild the six core notebooks and the standalone training-visualization notebook."""
 from pathlib import Path
 import textwrap
 import sys
@@ -43,13 +43,17 @@ def write(name, cells):
     target.parent.mkdir(exist_ok=True)
     if "--preserve-outputs" in sys.argv and target.is_file():
         previous = nbf.read(target,as_version=4)
-        lookup = {cell.source:cell for cell in previous.cells if cell.cell_type=="code"}
+        notebook.metadata = previous.metadata
+        lookup = {(cell.cell_type, cell.source):cell for cell in previous.cells}
         for cell in notebook.cells:
-            if cell.cell_type=="code" and cell.source in lookup:
-                old=lookup[cell.source]
-                cell.outputs=old.outputs
-                cell.execution_count=old.execution_count
+            key = (cell.cell_type, cell.source)
+            if key in lookup:
+                old=lookup[key]
                 cell.id=old.id
+                cell.metadata=old.metadata
+                if cell.cell_type=="code":
+                    cell.outputs=old.outputs
+                    cell.execution_count=old.execution_count
     nbf.write(notebook, target)
 
 
@@ -391,7 +395,50 @@ else:
     print("No completed experimental metrics. See plan.json for prerequisites.")'''),
         md("## Thảo luận cần hoàn thành sau khi chạy\nĐối chiếu single→same, single→other, two→heldout và multi→same target. Chỉ diễn giải khi cùng lớp lỗi và cùng test. Kiểm tra chênh lệch seed trước khi nói augmentation/cân bằng cải thiện. Liên hệ FP/FN với ảnh sai và khác biệt nguồn đã đo ở notebook 01. Với mỗi nhận xét, dẫn tên bảng/ảnh cụ thể; không viết kết luận thắng/thua trước khi có kết quả.")
     ])
-    print("Wrote six notebooks")
+    visualizer_source = (ROOT / "scripts/kaggle_visualize.py").read_text(encoding="utf-8")
+    visualizer_source = visualizer_source.rsplit('\nif __name__ == "__main__":', 1)[0]
+    write("07_training_visualization.ipynb", [
+        md('''# 07 · Trực quan hóa kết quả huấn luyện đã lưu
+        Dùng tiếp trong **notebook Kaggle cũ**, sau cell train: mở `scripts/kaggle_visualize.py`,
+        sao chép toàn bộ nội dung vào một Code cell mới rồi chạy cell đó. Không cần upload lại dự án hoặc train lại.
+
+        Notebook này chứa cùng mã tự chạy độc lập nếu muốn mở riêng. Chỉ dùng Pandas, NumPy,
+        Matplotlib và IPython đã có trong môi trường. Không cài lại PyTorch/Ultralytics hoặc yêu cầu GPU/Internet.
+
+        Vẽ loss train/validation, chỉ số validation theo epoch cho cả classifier và detector,
+        learning rate, thời gian train; đọc các báo cáo test đã lưu để vẽ AP/P/R/F1 theo lớp,
+        ma trận brand × lỗi và hiển thị confusion matrix/PR curve gốc nếu có.
+        Mỗi run được giữ riêng; không tạo số liệu khi thiếu file.'''),
+        code(visualizer_source),
+        md('''## Chạy trên kết quả cũ
+        Cấu hình mặc định tự tìm `/kaggle/working/multi-brand-bottle-inspection` hoặc dự án trên máy.
+        Trên Kaggle, mã còn tìm lịch sử/báo cáo trong Working và Input/Saved Output;
+        khi chỉ còn `bottle-trained-models*.zip` thì lấy riêng CSV để vẽ. Không cần có lại toàn bộ dự án.
+        Nếu khôi phục CSV từ Saved Output/ZIP, đặt `HISTORY_DIRS` thành các thư mục chứa `results.csv`.
+        Có nhiều run thì vẽ tất cả riêng biệt, không tự chọn run mới nhất hay trộn lịch sử.
+
+        Bật `SHOW_ORIGINAL_PLOTS=True` để hiển thị thêm các PNG/JPG đã được Ultralytics lưu.
+        Cell dưới mặc định tắt phần ảnh gốc để output notebook gọn hơn; các biểu đồ mới vẫn hiển thị đầy đủ.
+        Những chỉ số thiếu trong CSV, chẳng hạn train accuracy, sẽ không được suy đoán.'''),
+        code('''PROJECT_ROOT = None
+HISTORY_DIRS = []
+EVALUATION_DIR = None
+OUTPUT_DIR = None
+SHOW_ORIGINAL_PLOTS = False
+visualization_result = main()'''),
+        md('''## Tải và sử dụng kết quả
+        Cell trên in đường dẫn ZIP. Tải qua bảng **Output/Files** của Kaggle hoặc liên kết file nếu trình duyệt hỗ trợ.
+        Giải nén ZIP **vào thư mục gốc `multi-brand-bottle-inspection`**: file bên trong đã có tiền tố
+        `results/training_visualization/<timestamp>/`. Không tạo thêm một thư mục results lồng nhau.
+
+        Nếu không còn `results/training/*/results.csv`, lấy lại từ Saved Output hoặc `bottle-trained-models.zip`.
+        Hai checkpoint hiện tại có trường `train_results` chứa lịch sử thật (13 epoch brand, 35 epoch defect).
+        Có thể xuất lại bằng `python -m scripts.recover_training_history` khi CSV đã mất;
+        gói `bottle-trained-models-history-recovered.zip` dùng được với cell khôi phục trên Kaggle.
+        Checkpoint không có trường này và metric tổng kết đơn lẻ không đủ để dựng lại đường cong cũ.
+        Việc vẽ biểu đồ không thay `configs/calibration.json` và không tự mở PASS; các báo cáo hiện vẫn thăm dò.'''),
+    ])
+    print("Wrote seven notebooks (six core + training visualization)")
 
 
 if __name__ == "__main__":

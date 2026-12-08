@@ -11,7 +11,9 @@ def main():
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         checked += 1
     notebooks = sorted((ROOT/"notebooks").glob("*.ipynb"))
-    assert len(notebooks) == 6
+    assert {"01_data_exploration.ipynb", "02_data_preprocessing.ipynb", "03_train_brand_model.ipynb",
+            "04_train_defect_model.ipynb", "05_model_evaluation.ipynb", "06_cross_brand_experiment.ipynb",
+            "07_training_visualization.ipynb"}.issubset({p.name for p in notebooks})
     for path in notebooks:
         nb = nbformat.read(path, as_version=4)
         nbformat.validate(nb)
@@ -25,7 +27,7 @@ def main():
     assert set(read_yaml(resolve(config["coverage"]))["brands"])==set(BRANDS)
     calibration=json.loads(resolve(config["calibration"]).read_text(encoding="utf-8"))
     assert "calibrated" in calibration
-    print(f"PASS: {checked} Python modules, six notebook schemas/cells, configurations and model paths")
+    print(f"PASS: {checked} Python modules, {len(notebooks)} notebook schemas/cells, configurations and model paths")
 
 
 if __name__ == "__main__": main()

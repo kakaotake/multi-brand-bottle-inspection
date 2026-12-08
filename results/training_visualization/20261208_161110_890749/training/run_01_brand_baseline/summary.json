@@ -1,0 +1,15 @@
+{
+  "task": "brand",
+  "run": "brand_baseline",
+  "source_csv": "/kaggle/input/datasets/thuletrang/history/results/training/brand_baseline/results.csv",
+  "source_csv_sha256": "325ad77cf6dc6f60c048beb394f3b95514ff51022051c3cdbd005ded176f59a6",
+  "epochs_recorded": 13,
+  "first_epoch": 1,
+  "last_epoch": 13,
+  "validation_selection_metric": "metrics/accuracy_top1",
+  "peak_validation_epoch": 1,
+  "peak_validation_value": 1.0,
+  "last_validation_value": 1.0,
+  "recorded_best_weights_sha256": "4162603aa749e31f77304b74d933d0df0ed1e1d2b52958ec279ed295c2bc23d2",
+  "requested_epochs": 60
+}

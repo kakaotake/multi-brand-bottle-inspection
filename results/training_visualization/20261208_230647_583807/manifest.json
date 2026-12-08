@@ -1,0 +1,61 @@
+{
+  "project": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection",
+  "output": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\training_visualization\\20261208_230647_583807",
+  "training": [
+    {
+      "task": "brand",
+      "run": "brand_baseline",
+      "source_csv": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\training\\brand_baseline\\results.csv",
+      "source_csv_sha256": "325ad77cf6dc6f60c048beb394f3b95514ff51022051c3cdbd005ded176f59a6",
+      "epochs_recorded": 13,
+      "first_epoch": 1,
+      "last_epoch": 13,
+      "validation_selection_metric": "metrics/accuracy_top1",
+      "peak_validation_epoch": 1,
+      "peak_validation_value": 1.0,
+      "last_validation_value": 1.0,
+      "recorded_best_weights_sha256": "4162603aa749e31f77304b74d933d0df0ed1e1d2b52958ec279ed295c2bc23d2",
+      "requested_epochs": 60
+    },
+    {
+      "task": "defect",
+      "run": "defect_baseline",
+      "source_csv": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\training\\defect_baseline\\results.csv",
+      "source_csv_sha256": "7fbfd2c7df6c2121b29f08205cd00aa7674009e21fddfa0b243251105d8754fc",
+      "epochs_recorded": 35,
+      "first_epoch": 1,
+      "last_epoch": 35,
+      "validation_selection_metric": "metrics/mAP50-95(B)",
+      "peak_validation_epoch": 23,
+      "peak_validation_value": 0.78852,
+      "last_validation_value": 0.77697,
+      "recorded_best_weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+      "requested_epochs": 60
+    }
+  ],
+  "evaluation": [
+    {
+      "task": "brand",
+      "metrics": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\evaluation\\brand_test\\metrics.json",
+      "split": "test",
+      "weights_sha256": "4162603aa749e31f77304b74d933d0df0ed1e1d2b52958ec279ed295c2bc23d2",
+      "status": "see_annotation_and_split_review"
+    },
+    {
+      "task": "defect",
+      "metrics": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\evaluation\\defect_test\\metrics.json",
+      "split": "test",
+      "weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+      "status": "provisional_partial_annotations"
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    "Chỉ trực quan hóa file đã có; không train, không suy luận và không thay cấu hình/annotation.",
+    "Đồ thị theo epoch lấy chỉ số validation trong results.csv; test chỉ đọc từ báo cáo đã lưu.",
+    "Mỗi run được vẽ riêng; không ghép các lần train hoặc nối thêm epoch giả.",
+    "Epoch cao nhất trên đồ thị không tự xác định epoch của best.pt; không chọn epoch/ngưỡng bằng test.",
+    "Kết quả test hiện là thăm dò do annotation và split còn cần rà soát; không tự bật PASS.",
+    "Nếu mất CSV, checkpoint Ultralytics có thể còn train_results; dùng scripts.recover_training_history để xuất lịch sử thật. Không dựng đường cong từ metric cuối."
+  ]
+}

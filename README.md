@@ -4,7 +4,7 @@
 
 ## Trạng thái bàn giao
 
-- Có mã nguồn, 6 notebook, CLI, kiểm thử, giao diện tiếng Việt và hướng dẫn Kaggle/Streamlit Cloud.
+- Có mã nguồn, 6 notebook chính và 1 notebook trực quan huấn luyện, CLI, kiểm thử, giao diện tiếng Việt và hướng dẫn Kaggle/Streamlit Cloud.
 - Dữ liệu gốc được giữ nguyên. Dataset huấn luyện được tạo trong `datasets/prepared_v1/`.
 - Chia lại **80% train – 10% validation – 10% test theo nhóm ảnh**, phân tầng đủ 4 thương hiệu, seed 42. Các nhóm cùng nguồn/trùng/gần trùng đã xác nhận được giữ trong một tập. Vì nhóm không thể chia nhỏ, tỷ lệ thực tế có thể xấp xỉ; báo cáo cả trước và sau loại bản trùng pixel.
 - Annotation đầy đủ không thể được chứng minh chỉ từ số box. Cấu hình coverage mặc định chưa xác minh; hệ thống sẽ trả REVIEW thay vì tự động PASS. Phát hiện nhãn chưa đầy đủ là kết quả kiểm tra dữ liệu, không phải lỗi ứng dụng.
@@ -23,7 +23,11 @@
 
 Đây là **kết quả thăm dò**, chưa đủ cơ sở khẳng định khả năng tổng quát hóa: annotation chưa xác minh đầy đủ và còn ứng viên ảnh gần trùng giữa các tập. Detector test có La Vie, Coca-Cola và Ron 88; Other Brand chưa có annotation lỗi đủ điều kiện. Kết quả unknown và thí nghiệm chéo thương hiệu chưa hoàn tất.
 
-Ngưỡng được khảo sát trên validation là brand **0,25**, defect **0,60**, review **0,10**. Artifact vẫn có `calibrated:false`, `provisional:true`; cấu hình chạy ứng dụng chưa được thay bằng một chứng nhận hiệu chỉnh. Ứng dụng tiếp tục REVIEW khi thiếu bằng chứng kiểm định. Không tự sửa cờ này chỉ để mở PASS/FAIL. Lịch sử loss theo epoch chưa được nhập về workspace; không tạo lại số liệu thay thế.
+Ngưỡng được khảo sát trên validation là brand **0,25**, defect **0,60**, review **0,10**. Artifact vẫn có `calibrated:false`, `provisional:true`; cấu hình chạy ứng dụng chưa được thay bằng một chứng nhận hiệu chỉnh. Ứng dụng tiếp tục REVIEW khi thiếu bằng chứng kiểm định. Không tự sửa cờ này chỉ để mở PASS/FAIL. Lịch sử thật **13 epoch brand và 35 epoch defect** đã được xuất từ trường `train_results` trong hai checkpoint vào `results/training/`; `history_recovery.json` ghi nguồn và SHA-256. Trọng số được giữ nguyên, không huấn luyện lại.
+
+**Vẽ biểu đồ trong notebook Kaggle đã train:** sao chép toàn bộ [scripts/kaggle_visualize.py](scripts/kaggle_visualize.py) vào một Code cell mới ở cuối notebook cũ và chạy riêng cell đó. Mã tự đọc lịch sử của hai model, không train lại, xuất PNG/CSV/ZIP đúng cấu trúc `results/training_visualization/`. Xem [hướng dẫn từng bước](KAGGLE_QUICKSTART.md#vẽ-biểu-đồ-ngay-trong-notebook-kaggle-cũ) hoặc [notebook 07](notebooks/07_training_visualization.ipynb).
+
+**Xem biểu đồ trực tiếp trên GitHub:** [kết quả trực quan hóa huấn luyện và đánh giá](results/training_visualization/README.md), kèm CSV gốc xuất từ checkpoint và bản kết quả tải về từ Kaggle.
 
 ## Dữ liệu và kết quả kiểm tra ban đầu
 
@@ -77,7 +81,8 @@ multi-brand-bottle-inspection/
 │   ├── 03_train_brand_model.ipynb
 │   ├── 04_train_defect_model.ipynb
 │   ├── 05_model_evaluation.ipynb
-│   └── 06_cross_brand_experiment.ipynb
+│   ├── 06_cross_brand_experiment.ipynb
+│   └── 07_training_visualization.ipynb
 ├── models/
 │   ├── brand_model/               # best.pt + best.json đã có
 │   └── defect_model/              # best.pt + best.json đã có

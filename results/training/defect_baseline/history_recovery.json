@@ -1,0 +1,12 @@
+{
+  "source_checkpoint": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\models\\defect_model\\best.pt",
+  "weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "source_field": "train_results",
+  "task": "defect",
+  "epochs_recorded": 35,
+  "first_epoch": 1,
+  "last_epoch": 35,
+  "checkpoint_epoch_field": -1,
+  "csv_sha256": "7fbfd2c7df6c2121b29f08205cd00aa7674009e21fddfa0b243251105d8754fc",
+  "note": "Real stored per-epoch values exported from checkpoint; checkpoint unchanged. CSV serialization may differ from the original training CSV."
+}

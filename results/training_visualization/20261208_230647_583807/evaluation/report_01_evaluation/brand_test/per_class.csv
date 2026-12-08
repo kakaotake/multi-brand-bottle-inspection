@@ -1,0 +1,5 @@
+﻿brand,precision,recall,f1-score,support
+lavie,1.0,1.0,1.0,333.0
+coca,1.0,1.0,1.0,86.0
+ron88,1.0,1.0,1.0,140.0
+other_brand,1.0,1.0,1.0,10.0

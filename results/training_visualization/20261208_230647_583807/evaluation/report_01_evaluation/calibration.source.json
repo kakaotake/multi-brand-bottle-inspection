@@ -1,0 +1,24 @@
+{
+  "calibrated": false,
+  "provisional": true,
+  "source_split": "valid",
+  "brand_threshold": 0.25,
+  "defect_threshold": 0.6,
+  "review_threshold": 0.1,
+  "brand_sha256": "4162603aa749e31f77304b74d933d0df0ed1e1d2b52958ec279ed295c2bc23d2",
+  "defect_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "brand_selection": {
+    "threshold": 0.25,
+    "accepted": 569,
+    "precision": 1.0,
+    "coverage": 1.0
+  },
+  "defect_selection": {
+    "threshold": 0.6,
+    "macro_f1": 0.9768230829391295
+  },
+  "unknown_evaluation": "Not established by known-only validation; use leave-one-brand-out experiment.",
+  "annotation_validated_brands": [],
+  "split_verified": false,
+  "note": "Exploratory threshold; incomplete annotation or unresolved split similarity; cannot enable PASS"
+}

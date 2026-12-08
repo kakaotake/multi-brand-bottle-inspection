@@ -14,4 +14,4 @@ Các báo cáo trong thư mục này được tải về từ lần đánh giá 
 
 **Giới hạn:** annotation lỗi chưa có bằng chứng đầy đủ theo thương hiệu; thiếu nhãn có thể làm lệch FP/FN và AP. Các cặp ảnh gần trùng giữa các split chưa được rà soát hết. Vì vậy toàn bộ kết quả hiện được xem là thăm dò, bao gồm cả Accuracy thương hiệu 100%. Không dùng báo cáo này để tự bật PASS. Hàng đợi rà soát nằm trong [../review/](../review/); quy trình tại [../../REVIEW_WORKFLOW.md](../../REVIEW_WORKFLOW.md).
 
-Không có lịch sử loss theo epoch được nhập cùng các báo cáo này. Thí nghiệm chéo thương hiệu và unknown chưa có kết quả hoàn chỉnh; [../experiments/plan.json](../experiments/plan.json) chỉ là kế hoạch có trạng thái thiếu bằng chứng coverage.
+Bộ báo cáo đánh giá ban đầu không kèm CSV loss. Sau đó đã xuất lại lịch sử thật từ trường `train_results` trong hai checkpoint: brand 13 epoch, defect 35 epoch, lưu trong `results/training/` kèm `history_recovery.json` ghi SHA-256 và nguồn. Không train lại hay sửa trọng số. Thí nghiệm chéo thương hiệu và unknown chưa có kết quả hoàn chỉnh; [../experiments/plan.json](../experiments/plan.json) chỉ là kế hoạch có trạng thái thiếu bằng chứng coverage.
