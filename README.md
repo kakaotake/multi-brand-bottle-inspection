@@ -174,6 +174,8 @@ Training history thật nằm ở `results/training/.../results.csv`. Notebook v
 
 ## Chạy trên Kaggle
 
+**Cách tải một lần:** dùng `bottle-inspection-kaggle-bundle.zip`, bao gồm cả mã nguồn và dữ liệu gốc. Tải lên một Kaggle Dataset rồi làm theo [KAGGLE_QUICKSTART.md](KAGGLE_QUICKSTART.md): tạo Notebook mới, Add Input và chạy một cell. Có thể tạo lại ZIP bằng `python -m scripts.package_kaggle`. ZIP có ảnh gốc được lưu ngoài repository, không push dữ liệu lên GitHub.
+
 1. Upload repository/ZIP như một Kaggle Dataset riêng; upload `data/` gốc như Dataset riêng. Bật Internet và GPU. Không dùng ảnh giả hoặc dataset thay thế.
 2. Giải nén/copy mã nguồn vào `/kaggle/working/multi-brand-bottle-inspection`. Dữ liệu nguồn có thể giữ read-only trong `/kaggle/input/.../data`.
 3. Chạy cell cài đặt và chỉ rõ đường dẫn:
