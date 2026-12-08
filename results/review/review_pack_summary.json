@@ -1,0 +1,11 @@
+{
+  "source_images": 5696,
+  "empty_annotations": 2728,
+  "review_list_exclusions": 94,
+  "human_review_records": 0,
+  "unresolved_cross_split_candidate_pairs": 129582,
+  "pair_gallery_sample_size": 200,
+  "scope_manifest_sha256": "e9de700480e1945258963dc67ddf9b8f1b2bebd2feae9a105c9d9eb2c6341932",
+  "active_configs_changed": false,
+  "source_files_changed": false
+}

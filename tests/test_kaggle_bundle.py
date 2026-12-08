@@ -19,6 +19,33 @@ def test_source_package_excludes_git_credentials_and_runtime(tmp_path):
     assert packaged=={"app.py","configs/app.yaml","datasets/.gitkeep","models/brand_model/.gitkeep"}
 
 
+def test_deployment_package_includes_checkpoints_and_reports_without_source_copies(tmp_path):
+    included = {
+        "app.py", "models/brand_model/best.pt", "models/brand_model/best.json",
+        "models/defect_model/best.pt", "models/defect_model/best.json",
+        "results/evaluation/brand_test/metrics.json",
+        "results/evaluation/defect_test/yolo_metrics/confusion_matrix.png",
+        "results/review/annotation_review_queue.csv", "results/experiments/plan.json",
+    }
+    excluded = {
+        "data/train/images/source.jpg", "datasets/prepared_v1/image.jpg",
+        "models/brand_model/last.pt", "results/training/weights/last.pt",
+        "results/evaluation/defect_test/dataset_coca/test/images/source.jpg",
+        "results/evaluation/defect_test/dataset/test/labels/source.txt",
+        "results/evaluation/defect_test/labels.cache", "results/inspections/result.jpg",
+        "results/inspections.sqlite3", "results/experiments/auxiliary/weights/best.pt",
+        "downloaded-results.zip", ".env",
+    }
+    for name in included | excluded:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("unit-test artifact")
+    packaged = {p.relative_to(tmp_path).as_posix() for p in project_files(tmp_path, include_artifacts=True)}
+    assert packaged == included
+    training_bundle = {p.relative_to(tmp_path).as_posix() for p in project_files(tmp_path)}
+    assert training_bundle == {"app.py"}
+
+
 def test_bundle_round_trip_preserves_raw_files(tmp_path,monkeypatch):
     import scripts.package_kaggle as packaging
     project=tmp_path/"project"

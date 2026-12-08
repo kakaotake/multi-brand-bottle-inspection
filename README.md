@@ -6,9 +6,24 @@
 
 - Có mã nguồn, 6 notebook, CLI, kiểm thử, giao diện tiếng Việt và hướng dẫn Kaggle/Streamlit Cloud.
 - Dữ liệu gốc được giữ nguyên. Dataset huấn luyện được tạo trong `datasets/prepared_v1/`.
-- Chia lại **80% train – 10% validation – 10% test theo nhóm ảnh**, phân tầng đủ 4 thương hiệu, seed 42. Không tách các ảnh cùng nguồn/trùng/gần trùng qua nhiều tập. Vì nhóm không thể chia nhỏ, tỷ lệ thực tế có thể xấp xỉ; báo cáo cả trước và sau loại bản trùng pixel.
+- Chia lại **80% train – 10% validation – 10% test theo nhóm ảnh**, phân tầng đủ 4 thương hiệu, seed 42. Các nhóm cùng nguồn/trùng/gần trùng đã xác nhận được giữ trong một tập. Vì nhóm không thể chia nhỏ, tỷ lệ thực tế có thể xấp xỉ; báo cáo cả trước và sau loại bản trùng pixel.
 - Annotation đầy đủ không thể được chứng minh chỉ từ số box. Cấu hình coverage mặc định chưa xác minh; hệ thống sẽ trả REVIEW thay vì tự động PASS. Phát hiện nhãn chưa đầy đủ là kết quả kiểm tra dữ liệu, không phải lỗi ứng dụng.
-- Chưa huấn luyện hai mô hình cho mục đích sử dụng. Sau khi huấn luyện và hiệu chỉnh thật, chép trọng số vào hai đường dẫn triển khai bên dưới.
+- Đã có hai trọng số người dùng huấn luyện trên Kaggle và báo cáo đánh giá thật, được đối chiếu SHA-256. Hai file `best.pt`, metadata và báo cáo được lưu trong repository; không cần huấn luyện lại để chạy suy luận.
+
+## Trọng số và kết quả hiện có
+
+- Thương hiệu: [models/brand_model/best.pt](models/brand_model/best.pt), metadata [best.json](models/brand_model/best.json).
+- Phát hiện lỗi: [models/defect_model/best.pt](models/defect_model/best.pt), metadata [best.json](models/defect_model/best.json).
+- Báo cáo đánh giá: [results/evaluation/](results/evaluation/README.md). Hàng đợi rà soát dữ liệu: [results/review/](results/review/), hướng dẫn [REVIEW_WORKFLOW.md](REVIEW_WORKFLOW.md).
+
+| Mô hình | Số ảnh test | Chỉ số từ báo cáo đã nhập |
+|---|---:|---|
+| Nhận diện 4 thương hiệu | 569 | Accuracy 100%; Macro F1 100% |
+| Phát hiện 5 lỗi | 492 | mAP@50 97,86%; mAP@50–95 78,10% |
+
+Đây là **kết quả thăm dò**, chưa đủ cơ sở khẳng định khả năng tổng quát hóa: annotation chưa xác minh đầy đủ và còn ứng viên ảnh gần trùng giữa các tập. Detector test có La Vie, Coca-Cola và Ron 88; Other Brand chưa có annotation lỗi đủ điều kiện. Kết quả unknown và thí nghiệm chéo thương hiệu chưa hoàn tất.
+
+Ngưỡng được khảo sát trên validation là brand **0,25**, defect **0,60**, review **0,10**. Artifact vẫn có `calibrated:false`, `provisional:true`; cấu hình chạy ứng dụng chưa được thay bằng một chứng nhận hiệu chỉnh. Ứng dụng tiếp tục REVIEW khi thiếu bằng chứng kiểm định. Không tự sửa cờ này chỉ để mở PASS/FAIL. Lịch sử loss theo epoch chưa được nhập về workspace; không tạo lại số liệu thay thế.
 
 ## Dữ liệu và kết quả kiểm tra ban đầu
 
@@ -64,11 +79,11 @@ multi-brand-bottle-inspection/
 │   ├── 05_model_evaluation.ipynb
 │   └── 06_cross_brand_experiment.ipynb
 ├── models/
-│   ├── brand_model/               # best.pt sau huấn luyện
-│   └── defect_model/              # best.pt sau huấn luyện
+│   ├── brand_model/               # best.pt + best.json đã có
+│   └── defect_model/              # best.pt + best.json đã có
 ├── src/                           # Audit, chia dữ liệu, train/eval, suy luận, IO
 ├── scripts/                       # CLI, không phụ thuộc notebook
-├── results/                       # Báo cáo thật, video/CSV, SQLite
+├── results/                       # Audit, đánh giá, hàng đợi review; lịch sử chạy giữ local
 ├── tests/
 ├── requirements.txt
 ├── packages.txt
@@ -265,7 +280,7 @@ Ngưỡng kiểm tra độ nét/ánh sáng chỉ là heuristic sàng lọc, cầ
 ## Streamlit Cloud
 
 1. Đưa repository lên GitHub. Không commit dữ liệu gốc, dataset dẫn xuất, lịch sử, video hay secrets.
-2. Sau khi có trọng số thật, đưa `best.pt` vào đúng hai thư mục bằng cơ chế phân phối artifact phù hợp (Git LFS/Release/private storage rồi tải trước khi chạy). Không để app tải lại mỗi frame. Với weight nhỏ có thể commit nếu phù hợp giới hạn GitHub và quyền dữ liệu.
+2. Repository đã có hai checkpoint triển khai `models/brand_model/best.pt` và `models/defect_model/best.pt`, kèm `best.json`. Khi huấn luyện lại, thay checkpoint và metadata cùng nhau, chạy lại đánh giá/hiệu chỉnh rồi cập nhật báo cáo. Các checkpoint phụ, dữ liệu ảnh sao chép, lịch sử kiểm định và file ZIP vẫn bị loại khỏi Git.
 3. Đặt coverage có bằng chứng và artifact calibration đúng SHA-256 cùng phiên bản trọng số.
 4. Chọn `app.py`, Python 3.11; Cloud cài `requirements.txt` và `packages.txt`. Ứng dụng suy luận không cần dataset gốc.
 5. WebRTC cần HTTPS và quyền camera. STUN mặc định có thể đủ; nếu mạng hạn chế, cấu hình TURN trong **Secrets**, không commit mật khẩu:
@@ -294,7 +309,9 @@ Kiểm thử chức năng bao phủ: YOLO box không hợp lệ; nhóm không r�
 
 `scripts.validate_project` kiểm tra cú pháp notebook, tên lớp và đường dẫn model/cấu hình. Notebook được quản lý từ `scripts/build_notebooks.py`; sau khi sửa nguồn cell, dùng `python -m scripts.build_notebooks` để tạo lại (lệnh này xóa output notebook cũ, nên chỉ dùng khi muốn rebuild).
 
-`results/verification.json` ghi kết quả kiểm tra bàn giao thực tế: hash nguồn/bản sao, cell notebook đã chạy, phiên bản thư viện và số kiểm thử vượt qua. Notebook đã chạy với cờ huấn luyện/đánh giá tắt; chưa huấn luyện model, chưa có metric mô hình và chưa kiểm tra camera bằng thiết bị/mạng thực. Callback camera, hàng đợi lưu và giao diện đã được kiểm thử bằng fixture chức năng. Dùng `python -m scripts.build_notebooks --preserve-outputs` khi muốn giữ output của các cell không đổi.
+`results/verification.json` ghi kết quả kiểm tra bàn giao thực tế: hash nguồn/bản sao, hash trọng số so với metadata/báo cáo đánh giá, cell notebook đã chạy, phiên bản thư viện và số kiểm thử vượt qua. Các output notebook lưu trong repository là lần kiểm tra luồng với cờ huấn luyện/đánh giá tắt; trọng số và báo cáo đánh giá hiện có được nhập từ lần chạy thật trên Kaggle. Chưa kiểm tra camera bằng thiết bị/mạng thực; callback camera, hàng đợi lưu và giao diện đã được kiểm thử bằng fixture chức năng. Dùng `python -m scripts.build_notebooks --preserve-outputs` khi muốn giữ output của các cell không đổi.
+
+`python -m scripts.package_project` tạo ZIP ứng dụng có hai checkpoint và báo cáo đánh giá/rà soát, loại các bản sao dataset và lịch sử kiểm định. `python -m scripts.package_kaggle` tạo gói huấn luyện gồm mã nguồn + dữ liệu gốc, không kèm checkpoint đã huấn luyện.
 
 ## Nguồn kỹ thuật và giấy phép
 

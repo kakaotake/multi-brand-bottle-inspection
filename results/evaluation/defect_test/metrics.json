@@ -1,0 +1,18 @@
+{
+  "metrics/precision(B)": 0.9601663516681305,
+  "metrics/recall(B)": 0.958835808211281,
+  "metrics/mAP50(B)": 0.9786350254552445,
+  "metrics/mAP50-95(B)": 0.780991439840913,
+  "fitness": 0.780991439840913,
+  "status": "provisional_partial_annotations",
+  "weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "split": "test",
+  "threshold": 0.6,
+  "images": 492,
+  "brands": [
+    "coca",
+    "lavie",
+    "ron88"
+  ],
+  "annotation_warning": "Partial labels can bias FP/FN and AP"
+}

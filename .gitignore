@@ -13,6 +13,11 @@ models/**/*.onnx
 *.pt
 *.onnx
 models/**/best.json
+# The two trained deployment checkpoints are intentionally versioned.
+!models/brand_model/best.pt
+!models/defect_model/best.pt
+!models/brand_model/best.json
+!models/defect_model/best.json
 *.zip
 results/*
 !results/.gitkeep
@@ -20,6 +25,14 @@ results/*
 !results/resplit/
 !results/verification.json
 !results/test_report.xml
+!results/evaluation/
+# Evaluation reports are shared; copied source datasets and caches stay local.
+results/evaluation/**/dataset*/
+results/evaluation/**/*.cache
+!results/review/
+!results/experiments/
+results/experiments/*
+!results/experiments/plan.json
 results/data_audit/duplicate_candidates.csv
 runs/
 *.sqlite*

@@ -11,6 +11,39 @@ from src.data_audit import load_manifest, read_duplicate_candidates
 from src.utils import ROOT, load_config, resolve, sha256, save_json
 
 
+def deployment_artifacts():
+    """Check supplied artifacts against the real deployment weights, without retraining."""
+    weights = {}
+    evaluations = {}
+    for task in ("brand", "defect"):
+        checkpoint = ROOT / f"models/{task}_model/best.pt"
+        metadata_path = checkpoint.with_suffix(".json")
+        weights[task] = {"present": checkpoint.is_file()}
+        if checkpoint.is_file():
+            digest = sha256(checkpoint)
+            weights[task].update(path=checkpoint.relative_to(ROOT).as_posix(), sha256=digest)
+            if metadata_path.is_file():
+                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                assert metadata["task"] == task
+                assert metadata["weights_sha256"] == digest, metadata_path
+                weights[task]["metadata_hash_verified"] = True
+        metrics_path = ROOT / f"results/evaluation/{task}_test/metrics.json"
+        if metrics_path.is_file():
+            metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+            assert checkpoint.is_file(), checkpoint
+            assert metrics["weights_sha256"] == weights[task]["sha256"], metrics_path
+            evaluations[task] = {"path": metrics_path.relative_to(ROOT).as_posix(),
+                                 "split": metrics["split"], "weights_hash_verified": True}
+    calibration_path = ROOT / "results/evaluation/validation_calibration/calibration.json"
+    calibration = None
+    if calibration_path.is_file():
+        calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
+        assert calibration["source_split"] == "valid"
+        for task in ("brand", "defect"):
+            assert calibration[f"{task}_sha256"] == weights[task].get("sha256"), calibration_path
+    return weights, evaluations, calibration
+
+
 def main():
     root=resolve(load_config()["data_root"])
     prepared=ROOT/"datasets/prepared_v1"
@@ -43,18 +76,22 @@ def main():
         assert all(c.execution_count is not None for c in cells),path.name
         assert not any(o.output_type=="error" for c in cells for o in c.outputs),path.name
         notebooks[path.name]={"executed_code_cells":len(cells),"errors":0}
+    weights, evaluations, calibration = deployment_artifacts()
     report={"verified_at_utc":datetime.now(timezone.utc).isoformat(),"source_images_unchanged":len(original),
             "source_labels_verified":len(original),"prepared_brand_images":len(brands),
             "prepared_detection_images":len(defects),"review_list_images_in_detector":int(defects.review_missing.sum()),
             "brand_split_counts":brands.groupby(["split","brand"]).size().unstack(fill_value=0).to_dict(),
             "tests":counts,"notebooks":notebooks,
             "versions":{name:version(name) for name in ("ultralytics","torch","torchvision","streamlit","opencv-python","numpy","pandas")},
-            "trained_deployment_weights_present":{task:(ROOT/f"models/{task}_model/best.pt").is_file() for task in ("brand","defect")},
-            "model_training_performed":any((ROOT/"results/training").glob("*/results.csv")),
-            "model_metrics_reported":any((ROOT/"results/evaluation").glob("**/metrics.json")),
+            "trained_deployment_weights_present":{task:entry["present"] for task,entry in weights.items()},
+            "deployment_weights":weights,
+            "local_training_history_available":any((ROOT/"results/training").glob("*/results.csv")),
+            "model_metrics_reported":bool(evaluations),"verified_evaluation_reports":evaluations,
+            "evaluation_calibration":calibration,
             "camera_hardware_tested":False,"browser_camera_callback_tested":True,
             "notes":["Notebooks executed with training/evaluation flags disabled; outputs are data statistics and real readiness checks.",
-                     "Model accuracy, cross-brand results and real camera networking require later training/hardware validation.",
+                     "Supplied trained checkpoints and imported evaluation reports are checked by SHA-256 when present; missing local training history does not imply untrained checkpoints.",
+                     "Current model metrics are provisional. Cross-brand/unknown evaluation and real camera networking still require experiments/hardware validation.",
                      "Unresolved pHash candidates and annotation coverage still require manual review before operational PASS."]}
     save_json(ROOT/"results/verification.json",report)
     print(json.dumps(report,ensure_ascii=True,indent=2))

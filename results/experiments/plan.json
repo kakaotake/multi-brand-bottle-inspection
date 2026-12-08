@@ -1,0 +1,317 @@
+[
+  {
+    "name": "single_lavie_to_lavie",
+    "train_brands": [
+      "lavie"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_lavie_to_coca",
+    "train_brands": [
+      "lavie"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_lavie_to_ron88",
+    "train_brands": [
+      "lavie"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_coca_to_lavie",
+    "train_brands": [
+      "coca"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_coca_to_coca",
+    "train_brands": [
+      "coca"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_coca_to_ron88",
+    "train_brands": [
+      "coca"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_ron88_to_lavie",
+    "train_brands": [
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_ron88_to_coca",
+    "train_brands": [
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "single_ron88_to_ron88",
+    "train_brands": [
+      "ron88"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "two_to_lavie",
+    "train_brands": [
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_baseline_to_lavie",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_no_aug_to_lavie",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": false,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_brand_to_lavie",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": "brand",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_defect_to_lavie",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "lavie",
+    "augmentation": true,
+    "balance": "defect",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "two_to_coca",
+    "train_brands": [
+      "lavie",
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_baseline_to_coca",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_no_aug_to_coca",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": false,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_brand_to_coca",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": "brand",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_defect_to_coca",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "coca",
+    "augmentation": true,
+    "balance": "defect",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "two_to_ron88",
+    "train_brands": [
+      "lavie",
+      "coca"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_baseline_to_ron88",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_no_aug_to_ron88",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "ron88",
+    "augmentation": false,
+    "balance": null,
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_brand_to_ron88",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": "brand",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  },
+  {
+    "name": "multi_balanced_defect_to_ron88",
+    "train_brands": [
+      "lavie",
+      "coca",
+      "ron88"
+    ],
+    "target_brand": "ron88",
+    "augmentation": true,
+    "balance": "defect",
+    "pairwise_compatible_classes": [],
+    "classes": [],
+    "status": "blocked_missing_coverage_evidence"
+  }
+]

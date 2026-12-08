@@ -1,0 +1,17 @@
+brands:
+  lavie:
+    complete_defects: []
+    verified_negative_images: []
+    evidence: ''
+  coca:
+    complete_defects: []
+    verified_negative_images: []
+    evidence: ''
+  ron88:
+    complete_defects: []
+    verified_negative_images: []
+    evidence: ''
+  other_brand:
+    complete_defects: []
+    verified_negative_images: []
+    evidence: ''
