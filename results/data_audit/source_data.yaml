@@ -1,0 +1,14 @@
+# YOLO object detection: defect annotations only.
+# All paths are relative to this data.yaml file.
+train: train/images
+val: valid/images
+test: test/images
+nc: 5
+names:
+  0: loose_cap
+  1: no_cap
+  2: label_defect
+  3: underfilled
+  4: contamination
+# Empty label files: no defect annotation in source.
+# See review_missing_annotations.txt for originally unlabeled images.

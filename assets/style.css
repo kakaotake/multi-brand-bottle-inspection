@@ -1,0 +1,9 @@
+.block-container { max-width: 1320px; padding-top: 2.1rem; }
+h1, h2, h3 { letter-spacing: -.025em; }
+[data-testid="stMetric"] { background: white; border: 1px solid #E1E8EF; border-radius: 14px; padding: 18px; }
+[data-testid="stSidebar"] { border-right: 1px solid #E1E8EF; }
+.hero { background: linear-gradient(115deg,#102C43,#125D67); color: white; padding: 38px; border-radius: 20px; margin-bottom: 24px; }
+.hero h1 { color: white; font-size: 2.6rem; margin: 0 0 12px; }
+.hero p { color: #CDE7E8; font-size: 1.05rem; max-width: 760px; }
+.pill { color: #80E0CC; font-size: .8rem; text-transform: uppercase; letter-spacing: .13em; }
+.stButton > button { border-radius: 10px; }

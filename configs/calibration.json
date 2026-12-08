@@ -1,0 +1,10 @@
+{
+  "calibrated": false,
+  "brand_threshold": 0.8,
+  "defect_threshold": 0.5,
+  "review_threshold": 0.2,
+  "source_split": null,
+  "brand_sha256": null,
+  "defect_sha256": null,
+  "note": "Uncalibrated defaults. Run validation calibration with real weights before enabling PASS."
+}

@@ -1,0 +1,20 @@
+seed: 42
+data_root: ../data
+device: auto
+brand_weights: models/brand_model/best.pt
+defect_weights: models/defect_model/best.pt
+calibration: configs/calibration.json
+coverage: configs/annotation_coverage.yaml
+database: results/inspections.sqlite3
+output_dir: results/inspections
+brand_imgsz: 224
+defect_imgsz: 640
+brand_threshold: 0.80
+defect_threshold: 0.50
+review_threshold: 0.20
+quality:
+  min_side: 160
+  max_pixels: 24000000
+  blur_min: 35.0
+  brightness_min: 20
+  brightness_max: 235

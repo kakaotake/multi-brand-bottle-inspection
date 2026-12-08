@@ -1,0 +1,114 @@
+{
+  "seed": 42,
+  "ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "brands": {
+    "lavie": {
+      "target_counts": {
+        "train": 2666.4,
+        "valid": 333.3,
+        "test": 333.3
+      },
+      "actual_counts": {
+        "train": 2667,
+        "valid": 333,
+        "test": 333
+      },
+      "independent_groups": 1227,
+      "absolute_count_deviation": 1.1999999999999318
+    },
+    "coca": {
+      "target_counts": {
+        "train": 690.4000000000001,
+        "valid": 86.30000000000001,
+        "test": 86.30000000000001
+      },
+      "actual_counts": {
+        "train": 691,
+        "valid": 86,
+        "test": 86
+      },
+      "independent_groups": 626,
+      "absolute_count_deviation": 1.1999999999999318
+    },
+    "ron88": {
+      "target_counts": {
+        "train": 1120.0,
+        "valid": 140.0,
+        "test": 140.0
+      },
+      "actual_counts": {
+        "train": 1120,
+        "valid": 140,
+        "test": 140
+      },
+      "independent_groups": 1399,
+      "absolute_count_deviation": 0.0
+    },
+    "other_brand": {
+      "target_counts": {
+        "train": 80.0,
+        "valid": 10.0,
+        "test": 10.0
+      },
+      "actual_counts": {
+        "train": 80,
+        "valid": 10,
+        "test": 10
+      },
+      "independent_groups": 100,
+      "absolute_count_deviation": 0.0
+    }
+  },
+  "conflicting_groups_excluded": [],
+  "assigned_image_counts": {
+    "coca": {
+      "test": 86,
+      "train": 691,
+      "valid": 86
+    },
+    "lavie": {
+      "test": 333,
+      "train": 2667,
+      "valid": 333
+    },
+    "other_brand": {
+      "test": 10,
+      "train": 80,
+      "valid": 10
+    },
+    "ron88": {
+      "test": 140,
+      "train": 1120,
+      "valid": 140
+    }
+  },
+  "unique_image_counts": {
+    "coca": {
+      "test": 86,
+      "train": 691,
+      "valid": 86
+    },
+    "lavie": {
+      "test": 333,
+      "train": 2667,
+      "valid": 333
+    },
+    "other_brand": {
+      "test": 10,
+      "train": 80,
+      "valid": 10
+    },
+    "ron88": {
+      "test": 140,
+      "train": 1120,
+      "valid": 140
+    }
+  },
+  "note": "Ratios are approximate at indivisible group level; exact/pixel duplicates removed from model datasets. Original labels/files untouched.",
+  "confirmed_pairs_across_new_splits": 0,
+  "unverified_phash_candidates_across_new_splits": 129582
+}

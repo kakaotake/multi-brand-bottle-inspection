@@ -1,0 +1,9 @@
+# Positive boxes establish occurrence, NOT exhaustive annotation.
+# Set complete only after manual review. Evidence must identify review scope.
+brands:
+  lavie: {complete_defects: [], verified_negative_images: [], evidence: ""}
+  coca: {complete_defects: [], verified_negative_images: [], evidence: ""}
+  ron88: {complete_defects: [], verified_negative_images: [], evidence: ""}
+  other_brand: {complete_defects: [], verified_negative_images: [], evidence: ""}
+# Relative paths in verified_negative_images must be from data_root, e.g.
+# train/images/example.jpg. Images in review_missing_annotations.txt remain excluded.

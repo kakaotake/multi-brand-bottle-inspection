@@ -1,0 +1,29 @@
+seed: 42
+epochs: 60
+patience: 12
+batch: 16
+workers: 2
+device: auto
+brand:
+  model: yolo11n-cls.pt
+  imgsz: 224
+defect:
+  model: yolo11n.pt
+  imgsz: 640
+safe_augmentation:
+  # Only photometric changes: preserve bottle geometry and defect meaning.
+  hsv_h: 0.0
+  hsv_s: 0.08
+  hsv_v: 0.10
+  degrees: 0.0
+  translate: 0.0
+  scale: 0.0
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  erasing: 0.0
+  auto_augment: null

@@ -1,0 +1,12 @@
+# Image-level brand classification labels (not YOLO detection labels).
+# Each <split>/brands/<image_stem>.txt contains one brand name.
+# Use matching image stems in <split>/images/.
+nc: 4
+names:
+  0: lavie
+  1: coca
+  2: ron88
+  3: other_brand
+train: train/brands
+val: valid/brands
+test: test/brands

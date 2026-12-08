@@ -1,0 +1,4 @@
+# Review capture sessions/physical products and unresolved cross-split pHash candidates.
+# Record evidence and the exact results/resplit/manifest.csv SHA-256 after review.
+manifest_sha256: null
+evidence: ""

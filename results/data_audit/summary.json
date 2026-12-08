@@ -1,0 +1,44 @@
+{
+  "total_images": 5696,
+  "expected_total": 5696,
+  "brand_counts": {
+    "lavie": 3333,
+    "ron88": 1400,
+    "coca": 863,
+    "other_brand": 100
+  },
+  "matches_provided_statistics": true,
+  "split_counts": {
+    "train": 4359,
+    "valid": 991,
+    "test": 346
+  },
+  "review_list_count": 94,
+  "review_missing_images": 0,
+  "empty_labels": 2728,
+  "issues": 0,
+  "duplicate_candidate_pairs": 441909,
+  "cross_split_candidate_pairs": 149840,
+  "brand_eligible": 3352,
+  "defect_positive_eligible": 2439,
+  "phash_radius": 4,
+  "source_fingerprint": "ecfc17f459d0c7bb0689461cb4ddff01c6cb10fc6f5a108800db98d93b1ddd0c",
+  "warnings": [
+    "pHash matches are candidates, not proven duplicates. Conservative grouping may remove distinct similar bottles.",
+    "Source families (.rf variants) are grouped to prevent pre-augmented siblings crossing splits.",
+    "Positive boxes do not establish exhaustive annotation. Empty labels are not verified negatives.",
+    "Original test lacks ron88 and other_brand; report unsupported test classes explicitly."
+  ],
+  "duplicate_verification": {
+    "max_rgb_rmse_64": 3.0,
+    "min_local_ssim_64": 0.995,
+    "confirmed_phash_pairs": 15944,
+    "unverified_phash_candidates": 424462,
+    "note": "Candidate pairs failing strict image similarity are retained for manual review, not merged automatically. Residual similarity across splits must be reported."
+  },
+  "config_sha256": {
+    "data.yaml": "f3d931d562b753e5c690dfd50ce77101d45e08a586b554ead62cff7c9d5cc9c0",
+    "brands.yaml": "49951cd519714e32e35d318e5ca507ad5b067ada620bee3150eccfb76c9aa1c5",
+    "review_missing_annotations.txt": "469a6db88475eec41a2dbf5a4e9e717425b3aa140b4455d438cfd827220c1ba6"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "verified_total": 5696,
+  "matches_user_counts": true,
+  "original_test_missing_brands": [
+    "other_brand",
+    "ron88"
+  ],
+  "review_list_count": 94,
+  "empty_annotations_not_clean": 2728,
+  "brand_imbalance_max_min": 33.33,
+  "unobserved_brand_defect_pairs_not_proven_absent": [
+    [
+      "lavie",
+      "loose_cap"
+    ],
+    [
+      "lavie",
+      "contamination"
+    ],
+    [
+      "coca",
+      "contamination"
+    ],
+    [
+      "other_brand",
+      "loose_cap"
+    ],
+    [
+      "other_brand",
+      "no_cap"
+    ],
+    [
+      "other_brand",
+      "label_defect"
+    ],
+    [
+      "other_brand",
+      "underfilled"
+    ],
+    [
+      "other_brand",
+      "contamination"
+    ]
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "verified_at_utc": "2026-12-08T10:29:54.984072+00:00",
+  "source_images_unchanged": 5696,
+  "source_labels_verified": 5696,
+  "prepared_brand_images": 5696,
+  "prepared_detection_images": 2968,
+  "review_list_images_in_detector": 0,
+  "brand_split_counts": {
+    "coca": {
+      "test": 86,
+      "train": 691,
+      "valid": 86
+    },
+    "lavie": {
+      "test": 333,
+      "train": 2667,
+      "valid": 333
+    },
+    "other_brand": {
+      "test": 10,
+      "train": 80,
+      "valid": 10
+    },
+    "ron88": {
+      "test": 140,
+      "train": 1120,
+      "valid": 140
+    }
+  },
+  "tests": {
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "notebooks": {
+    "01_data_exploration.ipynb": {
+      "executed_code_cells": 10,
+      "errors": 0
+    },
+    "02_data_preprocessing.ipynb": {
+      "executed_code_cells": 6,
+      "errors": 0
+    },
+    "03_train_brand_model.ipynb": {
+      "executed_code_cells": 5,
+      "errors": 0
+    },
+    "04_train_defect_model.ipynb": {
+      "executed_code_cells": 5,
+      "errors": 0
+    },
+    "05_model_evaluation.ipynb": {
+      "executed_code_cells": 8,
+      "errors": 0
+    },
+    "06_cross_brand_experiment.ipynb": {
+      "executed_code_cells": 5,
+      "errors": 0
+    }
+  },
+  "versions": {
+    "ultralytics": "8.3.253",
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "streamlit": "1.68.0",
+    "opencv-python": "4.12.0.88",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "trained_deployment_weights_present": {
+    "brand": false,
+    "defect": false
+  },
+  "model_training_performed": false,
+  "model_metrics_reported": false,
+  "camera_hardware_tested": false,
+  "browser_camera_callback_tested": true,
+  "notes": [
+    "Notebooks executed with training/evaluation flags disabled; outputs are data statistics and real readiness checks.",
+    "Model accuracy, cross-brand results and real camera networking require later training/hardware validation.",
+    "Unresolved pHash candidates and annotation coverage still require manual review before operational PASS."
+  ]
+}
