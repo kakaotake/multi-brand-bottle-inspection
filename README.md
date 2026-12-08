@@ -126,6 +126,8 @@ Classifier pad toàn bộ ảnh vào khung vuông 224×224, bảo toàn nắp v�
 
 ## Xác minh mức đầy đủ annotation
 
+Để xem ảnh thật kèm Bounding Box và ghi nhận quyết định theo từng lớp, dùng `python -m scripts.review_data`, rồi mở `results/review/review.html` trực tiếp bằng trình duyệt. Công cụ xuất hàng đợi nhãn rỗng, ma trận rà soát và ứng viên gần trùng; chưa có quyết định nào được mặc định là đã xác minh. Xem [REVIEW_WORKFLOW.md](REVIEW_WORKFLOW.md) để đi từ rà soát đến hiệu chỉnh chính thức.
+
 Ngoài nhãn, cần rà soát độc lập giữa các split theo phiên chụp/đối tượng. Ghi bằng chứng ở `configs/split_review.yaml` và SHA-256 của đúng `results/resplit/manifest.csv`. Khi còn ứng viên gần trùng chưa rà soát hoặc không có metadata split, artifact hiệu chỉnh vận hành vẫn bị chặn. Có thể dùng chế độ provisional để khảo sát, nhưng artifact đó không mở PASS. Nếu cần gom lại phiên chụp, phải tạo phiên bản chia tập mới trước khi xem kết quả test.
 
 Mở `configs/annotation_coverage.yaml`. Ví dụ cấu trúc:

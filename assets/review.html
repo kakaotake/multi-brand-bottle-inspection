@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rà soát dữ liệu chai</title>
+<style>
+body{font:15px system-ui;background:#f5f7fa;color:#142638;margin:24px auto;max-width:1200px;padding:0 20px}h1{margin-bottom:8px}.card{background:white;border:1px solid #dce4ea;border-radius:12px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}canvas{max-width:100%;max-height:65vh;object-fit:contain}input,select,textarea,button{font:inherit;padding:8px;border:1px solid #bacbd5;border-radius:6px;box-sizing:border-box}button{cursor:pointer;background:#e6f5f2}label{display:block;margin:10px 0}label select{width:100%;margin-top:4px}textarea{width:100%;min-height:70px}.warning{background:#fff6da;padding:12px;border-radius:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair img{max-width:100%;max-height:65vh}small{color:#53677a}#file{overflow-wrap:anywhere}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
+<h1>Rà soát annotation và tính độc lập dữ liệu</h1>
+<p>Màn hình này vẽ <b>nhãn gốc</b>, không chạy model. Mọi lựa chọn ban đầu là chưa rà soát. Dữ liệu gốc và cấu hình kiểm định không bị sửa.</p>
+<div class="warning">Chọn “Đủ nhãn” cho một lớp sau khi xem toàn bộ ảnh và chắc chắn mọi lỗi nhìn thấy thuộc lớp đó đã có Bounding Box phù hợp. Nếu không nhìn rõ hoặc không thể kết luận, chọn “Chưa xác định”.</div>
+<div class="card">
+<label>Người rà soát <input id="reviewer" placeholder="Nhập tên của bạn"></label>
+<button id="export">Tải annotation_decisions.json</button>
+<label>Nạp lại quyết định đã lưu <input id="import" type="file" accept=".json"></label>
+<p id="progress"></p><small>Trình duyệt lưu tạm trên máy này. Hãy tải JSON để lưu bằng chứng trước khi đổi máy/xóa dữ liệu trình duyệt.</small>
+</div>
+<div class="card">
+<select id="brand"><option value="">Tất cả thương hiệu</option><option>lavie</option><option>coca</option><option>ron88</option><option>other_brand</option></select>
+<select id="filter"><option value="all">Tất cả ảnh</option><option value="pending">Ảnh chưa lưu rà soát</option><option value="empty">Ảnh rỗng nhãn</option><option value="review">Ảnh trong review list</option></select>
+<input id="query" placeholder="Tìm theo tên ảnh">
+<button id="prev">Ảnh trước</button> <button id="next">Ảnh tiếp</button> <span id="position"></span>
+</div>
+<div class="card grid"><div><p id="file"></p><a id="original" target="_blank" rel="noopener">Mở ảnh gốc kích thước đầy đủ</a><canvas id="canvas"></canvas><p id="image-error"></p></div><div>
+<div id="exclusion" class="warning"></div><div id="classes"></div>
+<label>Nhóm phiên chụp / cùng đối tượng vật lý (nếu biết)<input id="capture" style="width:100%"></label>
+<label>Ghi chú lỗi còn thiếu / bằng chứng<textarea id="notes"></textarea></label>
+<button id="save">Lưu rà soát ảnh này</button><p id="saved"></p>
+</div></div>
+<div class="card"><h2>Ứng viên gần trùng vắt qua split</h2>
+<p id="pair-info"></p><p>Đây chỉ là mẫu để xem nhanh. Danh sách đầy đủ nằm trong <code>cross_split_candidates.csv.gz</code>. Mẫu này không chứng minh toàn bộ split đã độc lập.</p>
+<button id="pair-prev">Cặp trước</button> <button id="pair-next">Cặp tiếp</button><p id="pair-name"></p>
+<div class="pair"><img id="pair-a"><img id="pair-b"></div>
+<p>Ghi lại nhóm cùng ảnh nguồn, phiên chụp hoặc cùng đối tượng trong <code>capture_groups_to_review.csv</code>. Nếu cần gộp nhóm/chia tập lại, phải tạo phiên bản dữ liệu mới và train lại trước đánh giá.</p></div>
+<script id="data" type="application/json">__REVIEW_DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const names={loose_cap:'Nắp lỏng',no_cap:'Thiếu nắp',label_defect:'Lỗi nhãn',underfilled:'Thiếu nước',contamination:'Tạp chất'};
+const key='bottle-review-'+D.scope_manifest_sha256;
+let decisions=D.decisions, filtered=D.images, index=0,pairIndex=0,renderToken=0;
+try{const cached=localStorage.getItem(key);if(cached) decisions=JSON.parse(cached)}catch(e){}
+const selectors={};
+for(const name of D.classes){const label=document.createElement('label');label.textContent=names[name]+' · '+name;
+const select=document.createElement('select');for(const [value,text] of [['pending','Chưa rà soát'],['complete','Đủ nhãn cho lớp này'],['missing','Thiếu/sai annotation'],['uncertain','Chưa xác định']]){const option=document.createElement('option');option.value=value;option.textContent=text;select.appendChild(option)}selectors[name]=select;label.appendChild(select);$('classes').appendChild(label)}
+function progress(){const total=Object.keys(decisions).length;const full=Object.values(decisions).filter(r=>D.classes.every(c=>r.classes?.[c]==='complete')).length;$('progress').textContent=`Đã lưu ${total}/${D.images.length} ảnh; xác nhận đủ nhãn cả 5 lớp trên ${full} ảnh.`}
+function show(){progress();if(!filtered.length){$('file').textContent='Không có ảnh phù hợp bộ lọc';return}index=(index+filtered.length)%filtered.length;const row=filtered[index],old=decisions[row.image];$('position').textContent=`${index+1}/${filtered.length}`;$('file').textContent=row.image+' | brand='+row.brand+' | split='+row.split+' | số box='+row.box_count;
+$('exclusion').textContent=row.review_missing?'Ảnh thuộc review list: vẫn bị loại khỏi detector ở phiên bản hiện tại, kể cả sau khi lưu rà soát.':'Ảnh rỗng nhãn chưa được xem là ảnh đạt chuẩn; cần xác minh từng lớp.';
+for(const c of D.classes)selectors[c].value=old?.classes?.[c]||'pending';$('notes').value=old?.notes||'';$('capture').value=old?.capture_group||'';if(old?.reviewer&&!$('reviewer').value)$('reviewer').value=old.reviewer;$('saved').textContent='';$('original').href=row.src;
+const ticket=++renderToken,image=new Image();image.onload=()=>{if(ticket!==renderToken)return;const canvas=$('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);ctx.strokeStyle='#e85b00';ctx.fillStyle='#e85b00';ctx.lineWidth=Math.max(2,canvas.width/350);ctx.font=`${Math.max(14,canvas.width/40)}px sans-serif`;for(const [cls,x,y,w,h] of row.boxes){const left=(x-w/2)*canvas.width,top=(y-h/2)*canvas.height;ctx.strokeRect(left,top,w*canvas.width,h*canvas.height);ctx.fillText(D.classes[cls],left,Math.max(18,top-5))}$('image-error').textContent=''};image.onerror=()=>{if(ticket!==renderToken)return;$('image-error').textContent='Không mở được ảnh. Hãy mở review.html trực tiếp từ máy đang có data gốc, giữ nguyên cấu trúc thư mục.'};image.src=row.src}
+function filter(){filtered=D.images.filter(r=>(!$('brand').value||r.brand===$('brand').value)&&r.image.toLowerCase().includes($('query').value.toLowerCase())&&($('filter').value==='all'||($('filter').value==='pending'&&!decisions[r.image])||($('filter').value==='empty'&&r.box_count===0)||($('filter').value==='review'&&r.review_missing)));index=0;show()}
+$('brand').onchange=filter;$('filter').onchange=filter;$('query').oninput=filter;$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{index++;show()};
+$('save').onclick=()=>{if(!filtered.length)return;const reviewer=$('reviewer').value.trim();if(!reviewer){alert('Nhập tên người rà soát.');return}const row=filtered[index],classes=Object.fromEntries(D.classes.map(c=>[c,selectors[c].value]));if(Object.values(classes).every(s=>s==='pending')&&!$('capture').value.trim()){alert('Chưa có lớp nào được rà soát.');return}decisions[row.image]={image_sha256:row.image_sha256,label_sha256:row.label_sha256,reviewer,reviewed_at:new Date().toISOString(),classes,notes:$('notes').value.trim(),capture_group:$('capture').value.trim()};try{localStorage.setItem(key,JSON.stringify(decisions))}catch(e){alert('Không lưu được bộ nhớ trình duyệt; hãy tải JSON ngay.')}progress();$('saved').textContent='Đã lưu quyết định rà soát, chưa thay đổi cấu hình kiểm định.'};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({scope_manifest_sha256:D.scope_manifest_sha256,decisions},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='annotation_decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.scope_manifest_sha256!==D.scope_manifest_sha256)throw Error('File thuộc phiên bản chia tập khác.');const rows=new Map(D.images.map(r=>[r.image,r]));for(const [name,record]of Object.entries(data.decisions||{})){const row=rows.get(name);if(!row||row.image_sha256!==record.image_sha256||row.label_sha256!==record.label_sha256)throw Error('Hash ảnh/nhãn không khớp.')}decisions=data.decisions;localStorage.setItem(key,JSON.stringify(decisions));show()}catch(e){alert(e.message)}};
+function pair(){if(!D.pairs.length)return;pairIndex=(pairIndex+D.pairs.length)%D.pairs.length;const p=D.pairs[pairIndex];$('pair-name').textContent=`${pairIndex+1}/${D.pairs.length} | ${p.a} ↔ ${p.b} | pHash=${p.distance}`;$('pair-a').src=p.src_a;$('pair-b').src=p.src_b}
+$('pair-info').textContent=`Tổng ứng viên chưa xác minh: ${D.total_cross_split_candidates}; đang xem mẫu ${D.pairs.length} cặp.`;$('pair-prev').onclick=()=>{pairIndex--;pair()};$('pair-next').onclick=()=>{pairIndex++;pair()};show();pair();
+</script></html>
