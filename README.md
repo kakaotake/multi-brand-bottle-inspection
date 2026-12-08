@@ -29,6 +29,8 @@ Ngưỡng được khảo sát trên validation là brand **0,25**, defect **0,6
 
 **Xem biểu đồ trực tiếp trên GitHub:** [kết quả trực quan hóa huấn luyện và đánh giá](results/training_visualization/README.md), kèm CSV gốc xuất từ checkpoint và bản kết quả tải về từ Kaggle.
 
+**Báo cáo detector theo danh mục Train → Validation → Test:** [results/defect_report/](results/defect_report/README.md), gồm 6 loss, 4 metric theo epoch, Best Epoch có bằng chứng từ checkpoint, Results tổng hợp YOLO, Confusion Matrix validation, AP 5 lớp, TP/FP/FN, PR/F1 curve và ảnh Test có box/lớp/confidence.
+
 ## Dữ liệu và kết quả kiểm tra ban đầu
 
 Đọc `data.yaml`, `brands.yaml`, nhãn brand cấp ảnh và file YOLO thực tế. Số ảnh gốc khớp thống kê người dùng:

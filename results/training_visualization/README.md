@@ -1,5 +1,7 @@
 # Trực quan hóa huấn luyện và đánh giá
 
+Xem thêm [báo cáo detector theo đầy đủ danh mục Train/Validation/Test](../defect_report/README.md): Results tổng hợp của YOLO, Best Epoch đối chiếu checkpoint, Confusion Matrix validation, TP/FP/FN và ảnh Test gắn nhãn dự đoán.
+
 Biểu đồ dùng lịch sử thật của hai checkpoint đang triển khai: **brand 13 epoch**, **defect 35 epoch**. CSV được xuất từ trường `train_results` trong `best.pt`; không huấn luyện lại và không sửa trọng số. Nguồn và SHA-256 nằm trong [history_recovery.json của brand](../training/brand_baseline/history_recovery.json) và [defect](../training/defect_baseline/history_recovery.json).
 
 - [Bản đầy đủ: huấn luyện và đánh giá](20261208_230647_583807/): loss train/validation, chỉ số validation theo epoch, learning rate, thời gian huấn luyện; bảng và biểu đồ test đã lưu.

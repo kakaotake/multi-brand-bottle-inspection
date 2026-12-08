@@ -1,0 +1,19 @@
+{
+  "metrics/precision(B)": 0.9695990328282977,
+  "metrics/recall(B)": 0.9513950396246038,
+  "metrics/mAP50(B)": 0.9804342464929222,
+  "metrics/mAP50-95(B)": 0.7961906717567497,
+  "fitness": 0.7961906717567497,
+  "split": "valid",
+  "weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "images": 495,
+  "status": "provisional_partial_annotations",
+  "device": "cpu",
+  "purpose": "Recomputed validation of best.pt; not a training rerun",
+  "ultralytics_version": "8.3.253",
+  "ap_prediction_confidence_floor": 0.001,
+  "confusion_matrix_confidence": 0.25,
+  "confusion_matrix_iou": 0.45,
+  "batch": 4,
+  "imgsz": 640
+}

@@ -1,0 +1,15 @@
+{
+  "task": "defect",
+  "run": "defect_baseline",
+  "source_csv": "C:\\Users\\MD15\\Downloads\\cvdata\\multi-brand-bottle-inspection\\results\\training\\defect_baseline\\results.csv",
+  "source_csv_sha256": "7fbfd2c7df6c2121b29f08205cd00aa7674009e21fddfa0b243251105d8754fc",
+  "epochs_recorded": 35,
+  "first_epoch": 1,
+  "last_epoch": 35,
+  "validation_selection_metric": "metrics/mAP50-95(B)",
+  "peak_validation_epoch": 23,
+  "peak_validation_value": 0.78852,
+  "last_validation_value": 0.77697,
+  "recorded_best_weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "requested_epochs": 60
+}

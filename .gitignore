@@ -26,6 +26,7 @@ results/*
 !results/verification.json
 !results/test_report.xml
 !results/evaluation/
+!results/defect_report/
 !results/training/
 results/training/*
 !results/training/brand_baseline/

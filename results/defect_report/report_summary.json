@@ -1,0 +1,20 @@
+{
+  "weights_sha256": "cb899e0a7486950dca1ef162c3175594f81194abeee495fcaaf1aa06df03709f",
+  "training_epochs": 35,
+  "best_epoch": 23,
+  "validation_confusion_matrix": true,
+  "test_images": 492,
+  "test_counts_at_threshold_0_6": {
+    "tp": 493,
+    "fp": 28,
+    "fn": 18,
+    "support": 511,
+    "confidence_threshold": 0.6,
+    "matching_iou": 0.5,
+    "source": "saved per-class operating metrics",
+    "note": "TP/FP/FN count boxes, not bottles; FP includes wrong-class, duplicate and spurious detections. Incomplete GT can bias all counts."
+  },
+  "test_prediction_examples": 9,
+  "status": "provisional_partial_annotations",
+  "training_was_rerun": false
+}

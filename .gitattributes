@@ -1,3 +1,4 @@
 # Keep exported CSV bytes identical to the SHA-256 provenance records on every OS.
 results/training/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
 results/training_visualization/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+results/defect_report/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

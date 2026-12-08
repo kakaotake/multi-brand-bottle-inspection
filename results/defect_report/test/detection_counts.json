@@ -1,0 +1,10 @@
+{
+  "tp": 493,
+  "fp": 28,
+  "fn": 18,
+  "support": 511,
+  "confidence_threshold": 0.6,
+  "matching_iou": 0.5,
+  "source": "saved per-class operating metrics",
+  "note": "TP/FP/FN count boxes, not bottles; FP includes wrong-class, duplicate and spurious detections. Incomplete GT can bias all counts."
+}
