@@ -1,0 +1,97 @@
+{
+  "purpose": "Additional low-quality test images; synthetic degradations of test-split frames; no model was evaluated",
+  "split": "test",
+  "groups_per_image": 5,
+  "seed": 42,
+  "images": 1930,
+  "source_images": 386,
+  "max_defect_cover_allowed": 0.4,
+  "source_images_by_brand": {
+    "lavie": 150,
+    "coca": 86,
+    "ron88": 140,
+    "other_brand": 10
+  },
+  "byte_exact_source_images_by_brand": {
+    "coca": 35,
+    "ron88": 140,
+    "other_brand": 10
+  },
+  "missing_brands": [],
+  "by_group": {
+    "coloring": 386,
+    "drawing": 386,
+    "lighting": 386,
+    "occlusion": 386,
+    "resolution": 386
+  },
+  "by_group_type": {
+    "coloring/highlighter": 128,
+    "coloring/paint": 129,
+    "coloring/spray": 129,
+    "drawing/hatching": 128,
+    "drawing/scribble": 129,
+    "drawing/symbols": 129,
+    "lighting/dark": 129,
+    "lighting/overexposed": 129,
+    "lighting/uneven": 128,
+    "occlusion/fingers": 129,
+    "occlusion/object": 129,
+    "occlusion/tape": 128,
+    "resolution/lowres": 129,
+    "resolution/lowres_jpeg": 129,
+    "resolution/pixelated": 128
+  },
+  "by_group_level": {
+    "coloring/1": 129,
+    "coloring/2": 128,
+    "coloring/3": 129,
+    "drawing/1": 129,
+    "drawing/2": 128,
+    "drawing/3": 129,
+    "lighting/1": 129,
+    "lighting/2": 129,
+    "lighting/3": 128,
+    "occlusion/1": 129,
+    "occlusion/2": 129,
+    "occlusion/3": 128,
+    "resolution/1": 128,
+    "resolution/2": 129,
+    "resolution/3": 129
+  },
+  "by_group_brand": {
+    "coloring/coca": 86,
+    "coloring/lavie": 150,
+    "coloring/other_brand": 10,
+    "coloring/ron88": 140,
+    "drawing/coca": 86,
+    "drawing/lavie": 150,
+    "drawing/other_brand": 10,
+    "drawing/ron88": 140,
+    "lighting/coca": 86,
+    "lighting/lavie": 150,
+    "lighting/other_brand": 10,
+    "lighting/ron88": 140,
+    "occlusion/coca": 86,
+    "occlusion/lavie": 150,
+    "occlusion/other_brand": 10,
+    "occlusion/ron88": 140,
+    "resolution/coca": 86,
+    "resolution/lavie": 150,
+    "resolution/other_brand": 10,
+    "resolution/ron88": 140
+  },
+  "defect_boxes": {
+    "no_cap": 520,
+    "label_defect": 215,
+    "underfilled": 715,
+    "loose_cap": 110,
+    "contamination": 80
+  },
+  "detection_eligible_images": 1545,
+  "bottle_box_source": {
+    "estimated": 59,
+    "coco_detector": 177,
+    "annotation": 150
+  }
+}

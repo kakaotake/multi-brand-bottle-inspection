@@ -1,0 +1,11 @@
+# TEST ONLY - do not train on this set.
+train: test_drawing.txt
+val: test_drawing.txt
+test: test_drawing.txt
+nc: 5
+names:
+  0: loose_cap
+  1: no_cap
+  2: label_defect
+  3: underfilled
+  4: contamination
