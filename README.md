@@ -146,6 +146,30 @@ Script không ghi đè một dataset dẫn xuất đã có nội dung. Khi sửa
 
 Classifier pad toàn bộ ảnh vào khung vuông 224×224, bảo toàn nắp và thân chai. Detector giữ nguyên ảnh, box và ID. Trùng pixel được bỏ khỏi bản dùng cho model; ảnh gần giống/biến thể được gán cùng split. Những brand có ít hơn 3 nhóm độc lập sẽ bị báo lỗi thay vì chia gây rò rỉ. Cần rà soát pHash bằng ảnh thật nếu một nhóm nối quá nhiều chai khác nhau.
 
+## Tạo thêm ảnh kém chất lượng
+
+```bash
+python -m scripts.build_degraded --split test --data-root ../data
+python -m scripts.build_degraded --split train --data-root ../data
+python -m scripts.build_degraded --split valid --data-root ../data
+# Máy không có dữ liệu gốc: thay --data-root bằng vn-product-qc và bản xuất Roboflow của coca-cola-bottle (v9, v14):
+python -m scripts.build_degraded --split test --qc-root ../vn-product-qc --coca-root datasets/coca_roboflow
+```
+
+Ảnh tạo ra luôn ở cùng tập với ảnh nguồn. Script không chạy hay đánh giá hai model của dự án. Kết quả nằm ở `datasets/{train,valid,test}_degraded_v2/` (không commit lên `main`), mỗi nhóm có `images/`, `labels/`, `brands/`. Tập test tạo đủ 5 nhóm cho mỗi ảnh nguồn; train và valid chỉ tạo 1 nhóm cho mỗi ảnh nguồn.
+
+| Nhóm | Kiểu |
+|---|---|
+| `lighting` | `dark`, `overexposed`, `uneven` |
+| `resolution` | `lowres`, `pixelated`, `lowres_jpeg` |
+| `coloring` (tô) | `highlighter`, `paint`, `spray` |
+| `drawing` (vẽ) | `scribble`, `symbols`, `hatching` |
+| `occlusion` (che lấp) | `object`, `tape`, `fingers` |
+
+Mỗi kiểu có 3 mức (`l1` nhẹ, `l2` vừa, `l3` nặng). Tọa độ box giữ nguyên; vết tô, vẽ, che không phủ quá 40% bất kỳ box lỗi nào. `manifest.csv` ghi nhóm, kiểu, mức, tham số và ảnh nguồn. Các file `<tập>_<nhóm>.txt` chỉ liệt kê ảnh có box lỗi; ảnh rỗng nhãn chỉ dùng cho nhận diện thương hiệu. Để huấn luyện detector, thêm `train_all.txt` và `valid_all.txt` vào cạnh ảnh gốc trong `data.yaml` (khóa `train` và `val` nhận danh sách nhiều đường dẫn); không huấn luyện chỉ bằng ảnh kém. Đánh giá bằng `test_degraded_v2/data_<nhóm>.yaml`, và báo cáo riêng với tập test gốc.
+
+Train và test dùng chung cách biến đổi, nên kết quả trên ảnh kém tổng hợp có thể cao hơn khi gặp ảnh kém chụp thật.
+
 ## Xác minh mức đầy đủ annotation
 
 Để xem ảnh thật kèm Bounding Box và ghi nhận quyết định theo từng lớp, dùng `python -m scripts.review_data`, rồi mở `results/review/review.html` trực tiếp bằng trình duyệt. Công cụ xuất hàng đợi nhãn rỗng, ma trận rà soát và ứng viên gần trùng; chưa có quyết định nào được mặc định là đã xác minh. Xem [REVIEW_WORKFLOW.md](REVIEW_WORKFLOW.md) để đi từ rà soát đến hiệu chỉnh chính thức.
