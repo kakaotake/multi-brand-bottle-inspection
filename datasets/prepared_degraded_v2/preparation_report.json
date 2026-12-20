@@ -1,0 +1,28 @@
+{
+  "classification": {
+    "test/coca": 430,
+    "test/lavie": 750,
+    "test/other_brand": 50,
+    "test/ron88": 700,
+    "train/coca": 450,
+    "train/lavie": 1401,
+    "train/other_brand": 80,
+    "train/ron88": 1120,
+    "valid/coca": 85,
+    "valid/lavie": 333,
+    "valid/other_brand": 10,
+    "valid/ron88": 140
+  },
+  "detection": {
+    "test/coca": 370,
+    "test/lavie": 750,
+    "test/ron88": 425,
+    "train/coca": 293,
+    "train/lavie": 1038,
+    "train/ron88": 625,
+    "valid/coca": 72,
+    "valid/lavie": 333,
+    "valid/ron88": 90
+  },
+  "note": "Positive-only/partial annotation training is exploratory; strict evaluation requires coverage evidence."
+}
