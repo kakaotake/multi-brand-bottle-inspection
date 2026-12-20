@@ -1,0 +1,23 @@
+[
+  {
+    "brand_source": "lavie",
+    "images_checked": 3333,
+    "source_label_files_missing": 0,
+    "defect_polygon_rows": 0,
+    "merged_boxes_not_matching_expected_remap": 0
+  },
+  {
+    "brand_source": "coca",
+    "images_checked": 863,
+    "source_label_files_missing": 0,
+    "defect_polygon_rows": 262,
+    "merged_boxes_not_matching_expected_remap": 0
+  },
+  {
+    "brand_source": "ron88",
+    "images_checked": 1500,
+    "source_label_files_missing": 0,
+    "defect_polygon_rows": 0,
+    "merged_boxes_not_matching_expected_remap": 0
+  }
+]

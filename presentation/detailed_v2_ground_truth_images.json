@@ -1,0 +1,97 @@
+[
+  {
+    "source_image": "train/images/coca_IMG-20250628-WA0155_jpg.rf.4c06f1aaac693d4b59c5a2f8e2cd91ee.jpg",
+    "source_image_sha256": "70aee24aa12678d7d11978f354ae883feae615ffaccc5e03acaba28368081f63",
+    "class_id": 0,
+    "defect": "loose_cap",
+    "original_gt_bbox": [
+      446.3639999399999,
+      792.4739999999999,
+      562.12099998,
+      890.7170000000001
+    ],
+    "display_crop": [
+      376,
+      714,
+      632,
+      970
+    ],
+    "purpose": "GT illustration only; no training image or annotation modified"
+  },
+  {
+    "source_image": "train/images/coca_IMG-20250628-WA0161_jpg.rf.9aa7f99e3471d239ad5143ebe458fc50.jpg",
+    "source_image_sha256": "6c468da10ac9319cd7eb1e6758655bc9adf6c1de8f2ec242bb0fa3ecd0dadc02",
+    "class_id": 1,
+    "defect": "no_cap",
+    "original_gt_bbox": [
+      839.995,
+      331.1050000000001,
+      988.8850000000001,
+      502.71500000000003
+    ],
+    "display_crop": [
+      786,
+      271,
+      1042,
+      563
+    ],
+    "purpose": "GT illustration only; no training image or annotation modified"
+  },
+  {
+    "source_image": "train/images/coca_IMG-20250630-WA0025_jpg.rf.f5f134cd59ed65cb842b033f2501803c.jpg",
+    "source_image_sha256": "3cab02f2c2a09d04f8a02fe988f9646e61ec97d69373c7d0c9fdfaba27c96f3e",
+    "class_id": 2,
+    "defect": "label_defect",
+    "original_gt_bbox": [
+      462.22499999999985,
+      586.67,
+      788.895,
+      854.03
+    ],
+    "display_crop": [
+      348,
+      493,
+      903,
+      948
+    ],
+    "purpose": "GT illustration only; no training image or annotation modified"
+  },
+  {
+    "source_image": "train/images/coca_IMG-20250628-WA0660_jpg.rf.638b01e59c3e8dcef59902709ccd14f8.jpg",
+    "source_image_sha256": "1b66492471dbb371dff5e37dfe64f723852091fd6320d27e14e97c46c7358850",
+    "class_id": 3,
+    "defect": "underfilled",
+    "original_gt_bbox": [
+      282.0,
+      478.00000000000006,
+      642.0,
+      604.0
+    ],
+    "display_crop": [
+      156,
+      413,
+      768,
+      669
+    ],
+    "purpose": "GT illustration only; no training image or annotation modified"
+  },
+  {
+    "source_image": "train/images/ron88_debris_0009_20260210_150146.jpg",
+    "source_image_sha256": "5aed8fc882fc34fbf844567548155bb1654401f8bdb1b77b44ab73588b0a9bd6",
+    "class_id": 4,
+    "defect": "contamination",
+    "original_gt_bbox": [
+      512.8601600000001,
+      156.85019999999997,
+      690.59072,
+      615.43044
+    ],
+    "display_crop": [
+      451,
+      0,
+      753,
+      720
+    ],
+    "purpose": "GT illustration only; no training image or annotation modified"
+  }
+]

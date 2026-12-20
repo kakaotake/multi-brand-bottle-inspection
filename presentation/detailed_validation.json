@@ -1,0 +1,22 @@
+{
+  "slides": 19,
+  "preprocessing_slides": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "visible_words": 2439,
+  "notes_words": 2692,
+  "overflow": 0,
+  "missing_text": 0,
+  "real_prediction_images": 6,
+  "all_5_classes_illustrated": true,
+  "sources_platform": "Kaggle per user confirmation",
+  "source_zip_image_hashes_verified": {
+    "lavie": 3333,
+    "coca": 863,
+    "ron88_and_other": 1500
+  }
+}

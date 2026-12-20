@@ -1,0 +1,135 @@
+[
+  {
+    "slide": 1,
+    "section": "Đồ án thị giác máy tính",
+    "title": "",
+    "source": "",
+    "notes": ""
+  },
+  {
+    "slide": 2,
+    "section": "01 · Dữ liệu và tiền xử lý",
+    "title": "Nguồn dữ liệu: 5.696 ảnh từ Roboflow và Kaggle",
+    "source": "Số ảnh tính theo ba ZIP thực tế đã dùng; tên bộ trong bảng có liên kết đến trang nguồn.",
+    "notes": ""
+  },
+  {
+    "slide": 3,
+    "section": "01 · Dữ liệu và tiền xử lý",
+    "title": "Bốn nhãn thương hiệu: nhãn cấp ảnh, không có Bounding Box",
+    "source": "Nguồn: data/brands.yaml; data/*/brands; manifest.csv · ID thương hiệu độc lập với ID lỗi",
+    "notes": ""
+  },
+  {
+    "slide": 4,
+    "section": "01 · Dữ liệu và tiền xử lý",
+    "title": "Năm nhãn lỗi sau chuẩn hóa: mỗi lỗi có vị trí Bounding Box",
+    "source": "Nguồn: data/data.yaml và annotation GT · Chỉ phóng vùng lỗi để minh họa, không crop ảnh huấn luyện",
+    "notes": ""
+  },
+  {
+    "slide": 5,
+    "section": "01 · Dữ liệu và tiền xử lý",
+    "title": "Quy trình xử lý: từ dữ liệu gốc đến nhãn và tập huấn luyện",
+    "source": "Nguồn: ba ZIP gốc; YAML chuẩn hóa; data_audit; data_preparation; grouped_resplit",
+    "notes": ""
+  },
+  {
+    "slide": 6,
+    "section": "01 · Dữ liệu và tiền xử lý",
+    "title": "Chia tập và tiền xử lý riêng cho từng model",
+    "source": "Nguồn: grouped_resplit; preparation_report.json; src/training.py; configs/training.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 7,
+    "section": "02 · Model",
+    "title": "Thiết kế hai model và thiết lập huấn luyện",
+    "source": "Nguồn: models/brand_model/best.json; defect_model/best.json; training.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 8,
+    "section": "03 · Chỉ số và nhận xét",
+    "title": "Loss: học tốt trên Train, nhưng Validation chưa giảm tương ứng",
+    "source": "Nguồn: defect_baseline/results.csv · 35 epoch thật, không train lại",
+    "notes": ""
+  },
+  {
+    "slide": 9,
+    "section": "03 · Chỉ số và nhận xét",
+    "title": "Precision, Recall và mAP: chọn theo Validation, không theo Test",
+    "source": "Nguồn: epoch_metrics.csv; best_model.json · Vạch đứt: Best Epoch 23",
+    "notes": ""
+  },
+  {
+    "slide": 10,
+    "section": "03 · Chỉ số và nhận xét",
+    "title": "Results YOLO: nhìn đồng thời diễn biến học và tổng quát hóa",
+    "source": "Nguồn: defect_report/training/results.png · Ultralytics plot_results từ CSV khôi phục",
+    "notes": ""
+  },
+  {
+    "slide": 11,
+    "section": "03 · Chỉ số và nhận xét",
+    "title": "Validation: hiểu vị trí nhầm, dư và bỏ sót qua Confusion Matrix",
+    "source": "Nguồn: defect_report/validation/ · 495 ảnh, 513 GT box; tính lại bằng best.pt",
+    "notes": ""
+  },
+  {
+    "slide": 12,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Test: điểm phát hiện cao, định vị chặt vẫn là phần cần cải thiện",
+    "source": "Nguồn: defect_report/test/metrics.json; detection_counts.json; brand_test/metrics.json",
+    "notes": ""
+  },
+  {
+    "slide": 13,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "AP theo từng lớp: tạp chất cao, thiếu nắp và thiếu nước khó hơn",
+    "source": "Nguồn: per_class_ap.csv; per_class_operating_metrics.csv",
+    "notes": ""
+  },
+  {
+    "slide": 14,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Test Confusion Matrix: còn dự đoán dư và nhầm loại lỗi nắp",
+    "source": "Nguồn: defect_report/test/confusion_matrix*.png · Test riêng với Validation",
+    "notes": ""
+  },
+  {
+    "slide": 15,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "PR và F1: phân tích đánh đổi, không chọn lại threshold bằng Test",
+    "source": "Nguồn: defect_report/test/BoxPR_curve.png; BoxF1_curve.png",
+    "notes": ""
+  },
+  {
+    "slide": 16,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Ảnh Test: ví dụ có dự đoán phù hợp với loại lỗi đã gán nhãn",
+    "source": "Nguồn: records.json; manifest Test dẫn xuất · Box dự đoán thật, ngưỡng 0,60",
+    "notes": ""
+  },
+  {
+    "slide": 17,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Ảnh Test khó: phát hiện nhiều vùng và nhầm giữa các lỗi nắp",
+    "source": "Nguồn: sample_predictions/provenance.json; records.json · Prediction được giữ nguyên",
+    "notes": ""
+  },
+  {
+    "slide": 18,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Kết luận: đạt mục tiêu thực nghiệm, chưa đủ để khẳng định tổng quát",
+    "source": "Nguồn: báo cáo Train/Test; metadata hai best.pt; source audit",
+    "notes": ""
+  },
+  {
+    "slide": 19,
+    "section": "04 · Kết quả và thảo luận",
+    "title": "Hạn chế và hướng cải thiện theo thứ tự ưu tiên",
+    "source": "Nguồn: annotation_coverage.yaml; split_summary.json; kế hoạch experiments",
+    "notes": ""
+  }
+]

@@ -8,7 +8,7 @@ st.title("Dashboard thống kê")
 st.caption("Một lượt = một ảnh hoặc một frame đã lưu. Không suy ra số sản phẩm riêng biệt từ số frame.")
 data = store().history()
 if data.empty:
-    st.info("Chưa có lịch sử kiểm định. Hãy xử lý ảnh, video hoặc lưu một phiên camera.")
+    st.info("Chưa có lịch sử kiểm định. Hãy xử lý ảnh hoặc lưu một phiên camera.")
     st.stop()
 sources = st.multiselect("Nguồn kết quả", sorted(data.source.unique()), default=sorted(data.source.unique()))
 data = data[data.source.isin(sources)]
