@@ -156,7 +156,7 @@ python -m scripts.build_degraded --split valid --data-root ../data
 python -m scripts.build_degraded --split test --qc-root ../vn-product-qc --coca-root datasets/coca_roboflow
 ```
 
-Ảnh tạo ra luôn ở cùng tập với ảnh nguồn. Script không chạy hay đánh giá hai model của dự án. Kết quả nằm ở `datasets/{train,valid,test}_degraded_v2/` (không commit lên `main`), mỗi nhóm có `images/`, `labels/`, `brands/`. Tập test tạo đủ 5 nhóm cho mỗi ảnh nguồn; train và valid chỉ tạo 1 nhóm cho mỗi ảnh nguồn.
+Ảnh tạo ra luôn ở cùng tập với ảnh nguồn. Script không chạy hay đánh giá hai model của dự án. Kết quả nằm ở `datasets/{train,valid,test}_degraded_v2/`, mỗi nhóm có `images/`, `labels/`, `brands/`. Tập test tạo đủ 5 nhóm cho mỗi ảnh nguồn; train và valid chỉ tạo 1 nhóm cho mỗi ảnh nguồn.
 
 | Nhóm | Kiểu |
 |---|---|
@@ -167,6 +167,14 @@ python -m scripts.build_degraded --split test --qc-root ../vn-product-qc --coca-
 | `occlusion` (che lấp) | `object`, `tape`, `fingers` |
 
 Mỗi kiểu có 3 mức (`l1` nhẹ, `l2` vừa, `l3` nặng). Tọa độ box giữ nguyên; vết tô, vẽ, che không phủ quá 40% bất kỳ box lỗi nào. `manifest.csv` ghi nhóm, kiểu, mức, tham số và ảnh nguồn. Các file `<tập>_<nhóm>.txt` chỉ liệt kê ảnh có box lỗi; ảnh rỗng nhãn chỉ dùng cho nhận diện thương hiệu. Để huấn luyện detector, thêm `train_all.txt` và `valid_all.txt` vào cạnh ảnh gốc trong `data.yaml` (khóa `train` và `val` nhận danh sách nhiều đường dẫn); không huấn luyện chỉ bằng ảnh kém. Đánh giá bằng `test_degraded_v2/data_<nhóm>.yaml`, và báo cáo riêng với tập test gốc.
+
+Để có cùng cấu trúc với `prepared_v1` (`classification/`, `detection/`, hai manifest), chạy:
+
+```bash
+python -m scripts.prepare_degraded
+```
+
+Kết quả nằm ở `datasets/prepared_degraded_v2/`; hai manifest có thêm cột `group`, `type`, `level`. Lưu ý: `scripts.train` ghi đè `models/*/best.pt` sau khi huấn luyện, nên đừng trỏ `--dataset` vào riêng bộ ảnh kém nếu muốn giữ checkpoint hiện tại.
 
 Train và test dùng chung cách biến đổi, nên kết quả trên ảnh kém tổng hợp có thể cao hơn khi gặp ảnh kém chụp thật.
 
