@@ -1,0 +1,135 @@
+[
+  {
+    "slide": 1,
+    "section": "Đồ án thị giác máy tính",
+    "title": "",
+    "source": "",
+    "notes": ""
+  },
+  {
+    "slide": 2,
+    "section": "Nội dung",
+    "title": "Bốn phần của hệ thống kiểm định",
+    "source": "",
+    "notes": ""
+  },
+  {
+    "slide": 3,
+    "section": "01 · Tiền xử lý dữ liệu",
+    "title": "5.696 ảnh, bốn lớp thương hiệu",
+    "source": "Nguồn: results/data_audit/manifest.csv; data/data.yaml; data/brands.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 4,
+    "section": "01 · Tiền xử lý dữ liệu",
+    "title": "Kiểm tra trước khi đưa ảnh vào mô hình",
+    "source": "Nguồn: results/data_audit/; src/data_audit.py; src/data_preparation.py",
+    "notes": ""
+  },
+  {
+    "slide": 5,
+    "section": "01 · Tiền xử lý dữ liệu",
+    "title": "Chia lại theo nhóm: 80% / 10% / 10%",
+    "source": "Nguồn: results/resplit/split_summary.json; datasets/prepared_v1/*_manifest.csv",
+    "notes": ""
+  },
+  {
+    "slide": 6,
+    "section": "01 · Tiền xử lý dữ liệu",
+    "title": "Nhãn lỗi mất cân bằng và chưa được xác minh đầy đủ",
+    "source": "Nguồn: results/data_audit/boxes.csv; configs/annotation_coverage.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 7,
+    "section": "02 · Model",
+    "title": "Hai mô hình xử lý hai nhiệm vụ riêng biệt",
+    "source": "Nguồn: src/brand_classifier.py; src/defect_detector.py; src/inspection_pipeline.py",
+    "notes": ""
+  },
+  {
+    "slide": 8,
+    "section": "02 · Model",
+    "title": "Model 1: nhận diện bốn thương hiệu",
+    "source": "Nguồn: models/brand_model/best.json; src/brand_classifier.py; training history",
+    "notes": ""
+  },
+  {
+    "slide": 9,
+    "section": "02 · Model",
+    "title": "Model 2: phát hiện đồng thời nhiều lỗi",
+    "source": "Nguồn: configs/training.yaml; models/defect_model/best.json; src/training.py",
+    "notes": ""
+  },
+  {
+    "slide": 10,
+    "section": "03 · Chỉ số",
+    "title": "Classifier: loss giảm trong 13 epoch",
+    "source": "Nguồn: results/training/brand_baseline/results.csv; history_recovery.json",
+    "notes": "Lịch sử được xuất từ train_results trong checkpoint, không train lại. Accuracy validation top-1 là 1,0 ở cả 13 epoch; chưa đánh giá OOD."
+  },
+  {
+    "slide": 11,
+    "section": "03 · Chỉ số",
+    "title": "Detector: train loss giảm, validation có độ chênh",
+    "source": "Nguồn: results/training/defect_baseline/results.csv; train_results trong best.pt",
+    "notes": ""
+  },
+  {
+    "slide": 12,
+    "section": "03 · Chỉ số",
+    "title": "Best Epoch 23: đã đối chiếu với checkpoint",
+    "source": "Nguồn: results/training/defect_baseline/results.csv; results/defect_report/training/best_model.json",
+    "notes": "Best Epoch 23 được xác minh bằng 7 cột chỉ số/loss trong train_metrics của best.pt. mAP50–95 validation trong lịch sử khoảng 0,7885; không phải metric Test hoặc kết quả validation tính lại."
+  },
+  {
+    "slide": 13,
+    "section": "03 · Chỉ số",
+    "title": "Test thương hiệu: đúng 569 / 569 ảnh đã gán nhãn",
+    "source": "Nguồn: results/evaluation/brand_test/metrics.json; confusion_matrix.png",
+    "notes": "Báo cáo closed-set, threshold 0,25 từ validation. Kết quả thăm dò do tính độc lập split và annotation còn cần rà soát."
+  },
+  {
+    "slide": 14,
+    "section": "03 · Chỉ số",
+    "title": "Test phát hiện lỗi: mAP@50–95 = 78,10%",
+    "source": "Nguồn: results/evaluation/defect_test/metrics.json; per_class_ap.csv",
+    "notes": "492 ảnh test; partial annotations. P/R tổng thể do Ultralytics báo cáo, không đồng nhất với P/R/F1 tại threshold cố định 0,60."
+  },
+  {
+    "slide": 15,
+    "section": "03 · Chỉ số",
+    "title": "Giới hạn khi diễn giải chỉ số và ảnh dự đoán",
+    "source": "Nguồn: configs/annotation_coverage.yaml; results/evaluation/validation_calibration/calibration.json",
+    "notes": ""
+  },
+  {
+    "slide": 16,
+    "section": "04 · Kết quả",
+    "title": "Ảnh Test: phát hiện lỗi trên ba thương hiệu",
+    "source": "Nguồn: results/evaluation/defect_test/records.json; manifest Test dẫn xuất",
+    "notes": "Các box là prediction thật của best.pt, không phải GT vẽ thay. Ngưỡng hiển thị 0,60; ảnh thuộc Test dẫn xuất dù tên đường dẫn gốc có thể chứa train/images."
+  },
+  {
+    "slide": 17,
+    "section": "04 · Kết quả",
+    "title": "Ảnh Test: thiếu nước, thiếu nắp và nhiều vùng nghi lỗi",
+    "source": "Nguồn: results/defect_report/test/sample_predictions/provenance.json",
+    "notes": "Các dự đoán được giữ nguyên. Vùng loose_cap trong ảnh Coca-Cola nhiều lỗi không có GT tương ứng; có thể là FP hoặc annotation thiếu, cần rà soát."
+  },
+  {
+    "slide": 18,
+    "section": "04 · Kết quả",
+    "title": "Trường hợp dự đoán nhầm dù confidence cao",
+    "source": "Nguồn: records.json; sample_predictions/provenance.json; per_class_operating_metrics.csv",
+    "notes": "Ảnh test_08_coca có GT no_cap nhưng prediction loose_cap khoảng 0,9721. Theo matching class-aware đây là FP cho loose_cap và FN cho no_cap. Không suy ra nguyên nhân chỉ từ confidence."
+  },
+  {
+    "slide": 19,
+    "section": "04 · Kết quả",
+    "title": "Tổng kết kết quả và hướng cải thiện",
+    "source": "Nguồn: results/defect_report/README.md; results/evaluation/brand_test/metrics.json",
+    "notes": ""
+  }
+]

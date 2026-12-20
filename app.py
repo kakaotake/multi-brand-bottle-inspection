@@ -8,7 +8,6 @@ sidebar()
 navigation = st.navigation([
     st.Page("pages/01_home.py", title="Trang chủ", icon="🏠", default=True),
     st.Page("pages/02_image.py", title="Kiểm định bằng ảnh", icon="🖼️"),
-    st.Page("pages/03_video.py", title="Kiểm định bằng video", icon="🎬"),
     st.Page("pages/04_camera.py", title="Kiểm định bằng camera", icon="📷"),
     st.Page("pages/05_dashboard.py", title="Dashboard thống kê", icon="📊"),
     st.Page("pages/06_models.py", title="Thông tin mô hình", icon="🧠"),

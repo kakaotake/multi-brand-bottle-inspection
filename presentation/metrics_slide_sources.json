@@ -1,0 +1,135 @@
+[
+  {
+    "slide": 1,
+    "section": "Đồ án thị giác máy tính",
+    "title": "",
+    "source": "",
+    "notes": ""
+  },
+  {
+    "slide": 2,
+    "section": "Nội dung",
+    "title": "Bốn phần của đề tài",
+    "source": "",
+    "notes": ""
+  },
+  {
+    "slide": 3,
+    "section": "01 · Tiền xử lý",
+    "title": "5.696 ảnh, bốn thương hiệu; chia tập theo nhóm",
+    "source": "Nguồn: results/data_audit/manifest.csv; results/resplit/split_summary.json",
+    "notes": ""
+  },
+  {
+    "slide": 4,
+    "section": "01 · Tiền xử lý",
+    "title": "Kiểm tra nhãn, loại ảnh chưa xác minh và tránh rò rỉ",
+    "source": "Nguồn: data_audit; annotation_coverage.yaml; training.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 5,
+    "section": "02 · Model",
+    "title": "Hai mô hình: thương hiệu và lỗi sản phẩm",
+    "source": "Nguồn: models/*/best.json; configs/training.yaml",
+    "notes": ""
+  },
+  {
+    "slide": 6,
+    "section": "03 · Chỉ số",
+    "title": "Classifier: lịch sử huấn luyện và kết quả Test",
+    "source": "Nguồn: brand_baseline/results.csv; evaluation/brand_test/metrics.json",
+    "notes": ""
+  },
+  {
+    "slide": 7,
+    "section": "03 · Chỉ số",
+    "title": "Detector: Train và Validation Loss theo từng loại",
+    "source": "Nguồn: defect_report/training/epoch_metrics.csv · 35 epoch thật",
+    "notes": ""
+  },
+  {
+    "slide": 8,
+    "section": "03 · Chỉ số",
+    "title": "Detector: Precision và Recall theo Epoch",
+    "source": "Nguồn: epoch_metrics.csv · Các giá trị validation ghi trong lần train Kaggle",
+    "notes": ""
+  },
+  {
+    "slide": 9,
+    "section": "03 · Chỉ số",
+    "title": "Detector: từng chỉ số mAP theo Epoch",
+    "source": "Nguồn: epoch_metrics.csv · Vạch đứt: Best Epoch 23, đối chiếu checkpoint",
+    "notes": ""
+  },
+  {
+    "slide": 10,
+    "section": "03 · Chỉ số",
+    "title": "Results tổng hợp của YOLO",
+    "source": "Nguồn: defect_report/training/results.png · Tạo lại bằng Ultralytics plot_results từ CSV thật",
+    "notes": "Không phải PNG gốc của phiên Kaggle. Đường nét đứt là đường làm mượt của Ultralytics; đường có điểm biểu diễn giá trị thực theo epoch."
+  },
+  {
+    "slide": 11,
+    "section": "03 · Chỉ số",
+    "title": "Validation: Confusion Matrix của Best Model",
+    "source": "Nguồn: defect_report/validation/yolo/; training/best_model.json",
+    "notes": "Validation được tính lại trên CPU, batch 4, 495 ảnh; không huấn luyện lại. CM dùng confidence 0,25, IoU 0,45. Không thay chỉ số theo epoch hoặc kết quả Test đã lưu."
+  },
+  {
+    "slide": 12,
+    "section": "04 · Kết quả",
+    "title": "Test: bảng bốn chỉ số và số dự đoán đúng / sai / bỏ sót",
+    "source": "Nguồn: defect_report/test/metrics.json; detection_counts.json",
+    "notes": "P/R tổng thể do Ultralytics tổng hợp, không đồng nhất với P/R tại threshold cố định. Các số TP/FP/FN đếm box theo matching class-aware, không đếm số chai."
+  },
+  {
+    "slide": 13,
+    "section": "04 · Kết quả",
+    "title": "Test: AP của 5 lớp lỗi, tách riêng từng ngưỡng IoU",
+    "source": "Nguồn: defect_report/test/per_class_ap.csv",
+    "notes": ""
+  },
+  {
+    "slide": 14,
+    "section": "04 · Kết quả",
+    "title": "Test: Confusion Matrix và Confusion Matrix Normalized",
+    "source": "Nguồn: defect_report/test/ · Kết quả Test đã lưu, tách biệt với Validation",
+    "notes": ""
+  },
+  {
+    "slide": 15,
+    "section": "04 · Kết quả",
+    "title": "Test: Precision–Recall Curve và F1 Curve",
+    "source": "Nguồn: defect_report/test/BoxPR_curve.png; BoxF1_curve.png",
+    "notes": ""
+  },
+  {
+    "slide": 16,
+    "section": "04 · Kết quả",
+    "title": "Test: Precision và Recall theo Confidence",
+    "source": "Nguồn: defect_report/test/BoxP_curve.png; BoxR_curve.png",
+    "notes": ""
+  },
+  {
+    "slide": 17,
+    "section": "04 · Kết quả",
+    "title": "Ảnh Test: ba thương hiệu, box + tên lớp + confidence",
+    "source": "Nguồn: records.json; manifest Test dẫn xuất · Ngưỡng hiển thị 0,60",
+    "notes": "Prediction thật từ best.pt, không phải box GT vẽ thay. Tên đường dẫn gốc train/images không thay đổi việc ảnh thuộc Test dẫn xuất."
+  },
+  {
+    "slide": 18,
+    "section": "04 · Kết quả",
+    "title": "Ảnh Test: thiếu nước, thiếu nắp và nhiều vùng nghi lỗi",
+    "source": "Nguồn: sample_predictions/provenance.json · Confidence 0,60",
+    "notes": "Box loose_cap 65,7% trên ảnh nhiều lỗi không có GT tương ứng; có thể là FP hoặc thiếu nhãn. Không mặc định mọi box hiển thị là dự đoán đúng."
+  },
+  {
+    "slide": 19,
+    "section": "04 · Kết quả",
+    "title": "Ảnh Test dự đoán nhầm: confidence cao vẫn có thể sai",
+    "source": "Nguồn: records.json; sample_predictions/provenance.json",
+    "notes": "Ảnh test_08_coca: GT no_cap, predicted loose_cap 0,9721. FP loose_cap và FN no_cap theo matching class-aware; cần kiểm tra ảnh và annotation trước khi xác định nguyên nhân."
+  }
+]

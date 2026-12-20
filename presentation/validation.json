@@ -1,0 +1,17 @@
+{
+  "slides": 19,
+  "pdf_pages": 19,
+  "missing_paragraphs": 0,
+  "text_overflow": 0,
+  "section_4": "results",
+  "system_section_removed": true,
+  "genuine_test_images": 7,
+  "covered_defect_classes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "editable_pptx": true
+}

@@ -1,0 +1,19 @@
+{
+  "slides": 19,
+  "missing_text": 0,
+  "text_overflow": 0,
+  "verified_chart_slides": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16
+  ],
+  "real_test_images": 7,
+  "all_five_defect_classes": true,
+  "system_section_removed": true
+}
