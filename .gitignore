@@ -47,6 +47,13 @@ results/evaluation/**/*.cache
 !results/experiments/
 results/experiments/*
 !results/experiments/plan.json
+!results/model_comparison/
+results/model_comparison/*
+!results/model_comparison/REPORT.md
+!results/model_comparison/summary.csv
+!results/model_comparison/metrics_long.csv
+!results/model_comparison/*_heatmap.png
+models/pretrained/
 results/data_audit/duplicate_candidates.csv
 runs/
 *.sqlite*

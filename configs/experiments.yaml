@@ -1,0 +1,102 @@
+# Model comparison plan, run by `python -m scripts.compare_models`.
+# Every run starts from `defaults` (and configs/training.yaml for the safe augmentation),
+# then applies the overrides of its study and its own entry. Change one factor per entry.
+# Batch 16 fits a 16 GB GPU (Kaggle T4) for every run; on a smaller GPU pass --batch to all runs.
+
+clean: datasets/prepared_v1             # model selection uses only clean validation
+degraded: datasets/prepared_degraded_v2 # added to training on request, reported on its test split
+output: results/model_comparison
+pretrained_dir: models/pretrained       # downloaded starting weights, kept out of git
+seeds: [42, 123, 2026]
+mix_seed: 0                             # same degraded subset for every seed
+
+defaults:
+  epochs: 60
+  patience: 12
+  batch: 16
+  workers: 2
+  optimizer: AdamW
+  lr0: 0.001
+  degraded_ratio: 0.0                   # degraded images added per clean training image
+
+studies:
+  # 1. Which detector? Same data and recipe; only the network changes.
+  detector_models:
+    task: defect
+    runs:
+      - {name: yolo11n, model: yolo11n.pt}
+      - {name: yolo11s, model: yolo11s.pt}
+      - {name: yolo11m, model: yolo11m.pt}
+      - {name: yolov8n, model: yolov8n.pt}
+      - {name: yolov8s, model: yolov8s.pt}
+      - {name: yolo12n, model: yolo12n.pt}
+      - {name: yolo12s, model: yolo12s.pt}
+      - {name: rtdetr_l, model: rtdetr-l.pt}   # transformer detector without NMS
+
+  # 2. Which settings help the detector? One change against yolo11n each.
+  detector_ablation:
+    task: defect
+    model: yolo11n.pt
+    runs:
+      - {name: baseline}
+      - {name: imgsz960, imgsz: 960}
+      - {name: imgsz1280, imgsz: 1280}
+      - {name: lr0_0005, lr0: 0.0005}
+      - {name: lr0_002, lr0: 0.002}
+      - {name: sgd, optimizer: SGD, lr0: 0.01}
+      - {name: epochs100, epochs: 100, patience: 20}
+      - {name: fliplr, fliplr: 0.5}
+      - {name: scale_translate, scale: 0.2, translate: 0.1}
+      - {name: mosaic, mosaic: 0.5, close_mosaic: 10}
+      - {name: degraded25, degraded_ratio: 0.25}
+      - {name: degraded50, degraded_ratio: 0.5}
+      - {name: degraded100, degraded_ratio: 1.0}
+
+  # 3. Which brand classifier? Clean test is already at 100%, so look at the degraded test.
+  classifier_models:
+    task: brand
+    runs:
+      - {name: yolo11n_cls, model: yolo11n-cls.pt}
+      - {name: yolo11s_cls, model: yolo11s-cls.pt}
+      - {name: yolov8n_cls, model: yolov8n-cls.pt}
+      # torchvision networks, ImageNet weights; a lower rate suits fine-tuning them.
+      - {name: resnet50, model: torchvision:resnet50, lr0: 0.0003}
+      - {name: efficientnet_b0, model: torchvision:efficientnet_b0, lr0: 0.0003}
+      - {name: mobilenet_v3, model: torchvision:mobilenet_v3_large, lr0: 0.0003}
+      - {name: convnext_tiny, model: torchvision:convnext_tiny, lr0: 0.0001}
+      - {name: vit_b16, model: torchvision:vit_b_16, lr0: 0.0001}
+
+  # 4. Does training on degraded images make the classifier robust?
+  classifier_ablation:
+    task: brand
+    model: yolo11n-cls.pt
+    runs:
+      - {name: baseline}
+      - {name: no_color_jitter, hsv_s: 0.0, hsv_v: 0.0}
+      - {name: degraded25, degraded_ratio: 0.25}
+      - {name: degraded50, degraded_ratio: 0.5}
+      - {name: degraded100, degraded_ratio: 1.0}
+
+  # Optional extra networks. Not needed for the main comparison; run with --study when wanted.
+  detector_extra:
+    task: defect
+    runs:
+      - {name: yolov5nu, model: yolov5nu.pt}       # older anchor-free YOLOv5 variant
+      - {name: yolov9t, model: yolov9t.pt}         # GELAN / programmable gradient information
+      - {name: yolov9s, model: yolov9s.pt}
+      - {name: yolov10n, model: yolov10n.pt}       # NMS-free training with dual assignment
+      - {name: yolov10s, model: yolov10s.pt}
+      - {name: yolo11l, model: yolo11l.pt}         # large; needs a 16 GB GPU at batch 16
+      - {name: rtdetr_x, model: rtdetr-x.pt}       # large transformer; needs a 16 GB GPU
+
+  classifier_extra:
+    task: brand
+    runs:
+      - {name: yolo11m_cls, model: yolo11m-cls.pt}
+      - {name: yolov8s_cls, model: yolov8s-cls.pt}
+      - {name: resnet18, model: torchvision:resnet18, lr0: 0.0003}
+      - {name: densenet121, model: torchvision:densenet121, lr0: 0.0003}
+      - {name: regnet_y_800mf, model: torchvision:regnet_y_800mf, lr0: 0.0003}
+      - {name: shufflenet_v2, model: torchvision:shufflenet_v2_x1_0, lr0: 0.0003}
+      - {name: efficientnet_v2_s, model: torchvision:efficientnet_v2_s, lr0: 0.0003}
+      - {name: swin_t, model: torchvision:swin_t, lr0: 0.0001}

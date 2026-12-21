@@ -290,6 +290,43 @@ python -m scripts.benchmark --video DUONG_DAN_VIDEO.mp4
 
 Benchmark ảnh có warmup và mean/p50/p95 latency; video có tổng thời gian đọc/suy luận/ghi/chuyển mã. Camera xuất FPS suy luận và FPS frame thực sự được xử lý. Ghi CPU/GPU, batch, độ phân giải và phiên bản môi trường khi báo cáo tốc độ.
 
+## So sánh model
+
+Kế hoạch nằm trong `configs/experiments.yaml`, gồm 4 study. Mỗi lần train chỉ đổi một yếu tố so với baseline:
+
+| Study | So sánh |
+|---|---|
+| `detector_models` | YOLO11 n/s/m, YOLOv8 n/s, YOLO12 n/s, RT-DETR-L; cùng dữ liệu, cùng công thức train |
+| `detector_ablation` | YOLO11n: `imgsz` 960/1280, `lr0`, SGD, 100 epoch, lật ngang, scale/translate, mosaic, trộn ảnh kém 25/50/100% |
+| `classifier_models` | YOLO11n/s-cls, YOLOv8n-cls, ResNet-50, EfficientNet-B0, MobileNetV3, ConvNeXt-T, ViT-B/16 |
+| `classifier_ablation` | YOLO11n-cls: bỏ color jitter, trộn ảnh kém 25/50/100% |
+
+Mọi lần train đều chạy với 3 seed (42, 123, 2026), chọn epoch theo validation sạch, rồi đo trên test sạch (tổng và theo thương hiệu) cùng test ảnh kém (tổng, theo nhóm, theo nhóm và mức). Ngoài độ chính xác còn ghi số tham số, GFLOPs, thời gian suy luận một ảnh và thời gian train. Trọng số chỉ nằm trong thư mục kết quả; `models/` không bị thay.
+
+```bash
+git lfs pull --include "datasets/prepared_v1/**"   # dữ liệu sạch lưu bằng Git LFS
+python -m scripts.compare_models --list            # 102 lần train
+python -m scripts.compare_models --study detector_models --seeds 42 --allow-partial-labels
+python -m scripts.compare_models --study classifier_models classifier_ablation
+python -m scripts.compare_models --report          # chỉ dựng lại báo cáo
+# Thử nhanh đường chạy: 1 epoch, 10% ảnh train, thư mục riêng
+python -m scripts.compare_models --study detector_models --run yolo11n --seeds 42 --epochs 1 --fraction 0.1 --output results/model_comparison_smoke --allow-partial-labels
+```
+
+Lần train đã xong sẽ được bỏ qua; lần bị ngắt sẽ chạy tiếp từ `last.pt`. Vì vậy khi Kaggle hết giờ, chỉ cần chạy lại đúng lệnh cũ, miễn là thư mục `results/model_comparison/runs/` vẫn còn. `--batch 8` hoặc `--batch 4` dùng cho GPU dưới 16 GB, và áp cho mọi lần train để so sánh vẫn công bằng. `--keep-going` ghi lại lần lỗi rồi chạy tiếp.
+
+Kết quả:
+
+- `results/model_comparison/REPORT.md`: mỗi study một bảng (trung bình ± độ lệch chuẩn, mức sụt trên ảnh kém, chi phí) kèm heatmap theo nhóm và mức.
+- `summary.csv` và `metrics_long.csv`: số liệu đầy đủ.
+- Classifier có thêm McNemar test so với baseline.
+
+`.gitignore` chỉ cho commit 4 file tổng hợp này; trọng số và dữ liệu trộn thì không.
+
+Ước tính thô trên Kaggle T4, dựa trên lần train baseline: YOLO11n khoảng 15 phút; bản `s` và `m`, RT-DETR, `imgsz` 1280 lâu hơn vài lần. Hai study detector với 3 seed cần cỡ vài chục giờ GPU. Nên chạy trước với `--seeds 42` để sàng lọc, rồi mới chạy 3 seed cho các ứng viên tốt nhất. Classifier chỉ mất vài phút mỗi lần.
+
+Khi đọc kết quả: chênh lệch nhỏ hơn độ lệch chuẩn giữa các seed thì chưa kết luận được. Detector vẫn dùng nhãn chưa xác minh đủ (`--allow-partial-labels`), nên con số chỉ dùng để so sánh các model với nhau. Ảnh kém là ảnh tổng hợp, có thể dễ hơn ảnh kém chụp thật.
+
 ## Chạy ứng dụng
 
 ```bash
